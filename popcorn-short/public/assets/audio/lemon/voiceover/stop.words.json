@@ -1,0 +1,17 @@
+[
+ {
+  "text": "Stop,",
+  "startMs": 0.0,
+  "endMs": 280.0
+ },
+ {
+  "text": "not",
+  "startMs": 520.0,
+  "endMs": 760.0
+ },
+ {
+  "text": "yet.",
+  "startMs": 760.0,
+  "endMs": 980.0
+ }
+]

@@ -1,0 +1,42 @@
+[
+ {
+  "text": "Rinse",
+  "startMs": 0.0,
+  "endMs": 240.0
+ },
+ {
+  "text": "with",
+  "startMs": 240.0,
+  "endMs": 320.0
+ },
+ {
+  "text": "water.",
+  "startMs": 320.0,
+  "endMs": 640.0
+ },
+ {
+  "text": "Wait",
+  "startMs": 920.0,
+  "endMs": 980.0
+ },
+ {
+  "text": "30",
+  "startMs": 980.0,
+  "endMs": 1200.0
+ },
+ {
+  "text": "minutes,",
+  "startMs": 1200.0,
+  "endMs": 1440.0
+ },
+ {
+  "text": "then",
+  "startMs": 1720.0,
+  "endMs": 1800.0
+ },
+ {
+  "text": "brush.",
+  "startMs": 1800.0,
+  "endMs": 2020.0
+ }
+]

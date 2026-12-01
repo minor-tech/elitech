@@ -1,0 +1,66 @@
+{
+  "_doc": "Stop Brushing After Lemons! pause = frames of action before the line. Beats in src/lemon/Scene.tsx derive from these lines. Ledger: SCRIPT-lemon.md",
+  "tail": 120,
+  "lines": [
+    {
+      "id": "sour",
+      "character": "tongue",
+      "pause": 44,
+      "text": "It's SO SOUR!"
+    },
+    {
+      "id": "first",
+      "character": "mo",
+      "pause": 8,
+      "text": "You touch it first!"
+    },
+    {
+      "id": "notyou",
+      "character": "lefty",
+      "pause": 2,
+      "text": "No, YOU!"
+    },
+    {
+      "id": "alert",
+      "character": "brain",
+      "pause": 40,
+      "text": "Acid alert! Enamel's going soft!"
+    },
+    {
+      "id": "brush",
+      "character": "mo",
+      "pause": 46,
+      "text": "Relax. I'll just brush it off!"
+    },
+    {
+      "id": "stop",
+      "character": "brain",
+      "pause": 14,
+      "text": "STOP! Not yet!"
+    },
+    {
+      "id": "scrub",
+      "character": "brain",
+      "pause": 42,
+      "text": "Brush now, and you scrub soft enamel away."
+    },
+    {
+      "id": "saliva",
+      "character": "saliva",
+      "pause": 52,
+      "text": "Give me thirty minutes. I'll harden you back up!"
+    },
+    {
+      "id": "rule",
+      "character": "brain",
+      "pause": 26,
+      "text": "Rinse with water. Wait thirty minutes. Then brush."
+    },
+    {
+      "id": "again",
+      "character": "tongue",
+      "pause": 50,
+      "text": "...is that ANOTHER lemon?"
+    }
+  ]
+}

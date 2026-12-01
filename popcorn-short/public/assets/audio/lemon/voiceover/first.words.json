@@ -1,0 +1,22 @@
+[
+ {
+  "text": "You",
+  "startMs": 0.0,
+  "endMs": 180.0
+ },
+ {
+  "text": "touch",
+  "startMs": 180.0,
+  "endMs": 320.0
+ },
+ {
+  "text": "it",
+  "startMs": 320.0,
+  "endMs": 480.0
+ },
+ {
+  "text": "first.",
+  "startMs": 480.0,
+  "endMs": 680.0
+ }
+]

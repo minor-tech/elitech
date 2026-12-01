@@ -1,0 +1,32 @@
+[
+ {
+  "text": "Relax,",
+  "startMs": 0.0,
+  "endMs": 280.0
+ },
+ {
+  "text": "I'll",
+  "startMs": 600.0,
+  "endMs": 700.0
+ },
+ {
+  "text": "just",
+  "startMs": 700.0,
+  "endMs": 800.0
+ },
+ {
+  "text": "brush",
+  "startMs": 800.0,
+  "endMs": 980.0
+ },
+ {
+  "text": "it",
+  "startMs": 980.0,
+  "endMs": 1140.0
+ },
+ {
+  "text": "off.",
+  "startMs": 1140.0,
+  "endMs": 1260.0
+ }
+]

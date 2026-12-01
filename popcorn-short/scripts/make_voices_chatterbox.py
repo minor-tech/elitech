@@ -123,8 +123,13 @@ def syllables(text):
 HOMOPHONES = {"whole": "hole", "wont": "won't", "your": "you're", "to": "too", "two": "too", "for": "four"}
 
 
+NUMBER_WORDS = {"1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine", "10": "ten", "12": "twelve", "15": "fifteen", "20": "twenty", "30": "thirty", "40": "forty", "45": "forty five", "50": "fifty", "60": "sixty", "100": "hundred"}
+
+
 def norm_words(text):
     """Lower-case words; sound-alikes collapse so a correct take isn't failed for Whisper's spelling."""
+    # Whisper writes numbers as digits ("30"); spell them so "thirty" in the script matches
+    text = re.sub(r"\d+", lambda m: NUMBER_WORDS.get(m.group(0), m.group(0)), text)
     words = [w for w in re.sub(r"[^a-z' ]", " ", text.lower()).split() if w]
     return [HOMOPHONES.get(w, w) for w in words]
 

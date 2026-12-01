@@ -165,3 +165,31 @@ The rule: **take a good film's shape, never its own things.** Someone who saw bo
    - **Take:** the order of parts, the formal idea, the hand-overs, the pace, how the words arrive, the job of the background.
    - **Leave:** their subject, words, characters, art, music, logo and watermark.
 4. **Write your own board** (the script template in section 6) on that shape, then build the hardest shot first, then the whole video.
+
+## 10. Lessons from stickman-video-director (Code Engine rules, adapted to our tooth style)
+
+Source: github.com/kaomei/stickman-video-director (reviewed: no malicious code, no hidden agent instructions). We keep our own look; we borrow its production discipline.
+
+**Plan with a shot ledger, not a vibe.** One row per spoken phrase: words + actual voice times → the idea → the focal subject/action → on-screen text → SFX event → how it hands off to the next row. Pictures follow the real voice; never stretch speech to fit a picture.
+
+**Event relay, not one scene with wiggles.** Each new idea gets a new *main visual*: something enters, makes a decisive change, the result holds long enough to read, then it hands the stage to the next visual. (Their example: anvil → pancake figure → giant hand sweeps it away → spring back → rising graph.) A figure idling while icons pop around it fails.
+
+**Contrast timing.** Readable preparation, then short decisive travel (a drop is ~0.25 s, the squash ~0.13 s), then a hold. Offset related events so their tails don't all land on one beat. Fast feel ≠ constant motion.
+
+**No frozen main picture longer than 2.5 s.** Caption changes, whole-frame zooms and decorative pulses don't count as motion. Don't repeat the same composition later with new text.
+
+**First 30 s get their own pass.** Open on the conflict, not a greeting. Show a result early. Every hook line pairs with a specific action or reveal, and the body must pay off what the hook promised.
+
+**Sound is three layers, each with a reason.**
+1. *Bed* (place): every scene has an ambience; change it when the place or state changes.
+2. *Foley* (physical): sounds with material and weight, synced to the actual contact (squish, drip, scrub, thunk), not a generic pop.
+3. *Emotion* (punctuation): a few earned stingers/impacts/releases, plus intentional AUDIO CUT (state what stops and what returns).
+Every cue answers: what caused it, where is it, why now? No whoosh on every cut, no pop on every word. Music sits under the voice and doesn't duplicate impacts.
+
+**Captions are semantic.** Group by meaning and real pauses; never strand "the/a/of"; keep numbers with units. One line at a time.
+
+**Titles from proven angles** (pick 3–5 different ones): Tell them what not to do ("Stop Brushing After Lemons!"), Give the real reason ("The Real Reason…"), Ask the question ("What Happens If You…"). Never invent claims the video doesn't make.
+
+**Review the actual MP4, honestly.** Contact sheet + full-size frames + playback timing; technical success is not acceptance. Note what wasn't checked.
+
+**Licensed audio.** Their bundled library (Kenney CC0 SFX, Kevin MacLeod CC-BY music) is cleared; CC-BY tracks need the credit line in the video description.

@@ -1,0 +1,47 @@
+[
+ {
+  "text": "Give",
+  "startMs": 0.0,
+  "endMs": 80.0
+ },
+ {
+  "text": "me",
+  "startMs": 80.0,
+  "endMs": 200.0
+ },
+ {
+  "text": "30",
+  "startMs": 200.0,
+  "endMs": 360.0
+ },
+ {
+  "text": "minutes,",
+  "startMs": 360.0,
+  "endMs": 620.0
+ },
+ {
+  "text": "I'll",
+  "startMs": 980.0,
+  "endMs": 1140.0
+ },
+ {
+  "text": "harden",
+  "startMs": 1140.0,
+  "endMs": 1360.0
+ },
+ {
+  "text": "you",
+  "startMs": 1360.0,
+  "endMs": 1420.0
+ },
+ {
+  "text": "back",
+  "startMs": 1420.0,
+  "endMs": 1540.0
+ },
+ {
+  "text": "up.",
+  "startMs": 1540.0,
+  "endMs": 1700.0
+ }
+]

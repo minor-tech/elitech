@@ -1,0 +1,27 @@
+[
+ {
+  "text": "Acid",
+  "startMs": 0.0,
+  "endMs": 180.0
+ },
+ {
+  "text": "alert,",
+  "startMs": 180.0,
+  "endMs": 400.0
+ },
+ {
+  "text": "enamel's",
+  "startMs": 660.0,
+  "endMs": 1000.0
+ },
+ {
+  "text": "going",
+  "startMs": 1000.0,
+  "endMs": 1100.0
+ },
+ {
+  "text": "soft.",
+  "startMs": 1100.0,
+  "endMs": 1460.0
+ }
+]

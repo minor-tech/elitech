@@ -1,0 +1,22 @@
+[
+ {
+  "text": "Is",
+  "startMs": 0.0,
+  "endMs": 120.0
+ },
+ {
+  "text": "that",
+  "startMs": 120.0,
+  "endMs": 280.0
+ },
+ {
+  "text": "another",
+  "startMs": 280.0,
+  "endMs": 520.0
+ },
+ {
+  "text": "lemon?",
+  "startMs": 520.0,
+  "endMs": 800.0
+ }
+]

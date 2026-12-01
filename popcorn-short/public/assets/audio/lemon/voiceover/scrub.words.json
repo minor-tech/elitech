@@ -1,0 +1,42 @@
+[
+ {
+  "text": "Brush",
+  "startMs": 0.0,
+  "endMs": 160.0
+ },
+ {
+  "text": "now",
+  "startMs": 160.0,
+  "endMs": 400.0
+ },
+ {
+  "text": "and",
+  "startMs": 400.0,
+  "endMs": 760.0
+ },
+ {
+  "text": "you",
+  "startMs": 760.0,
+  "endMs": 880.0
+ },
+ {
+  "text": "scrub",
+  "startMs": 880.0,
+  "endMs": 1080.0
+ },
+ {
+  "text": "soft",
+  "startMs": 1080.0,
+  "endMs": 1360.0
+ },
+ {
+  "text": "enamel",
+  "startMs": 1360.0,
+  "endMs": 1760.0
+ },
+ {
+  "text": "away.",
+  "startMs": 1760.0,
+  "endMs": 2040.0
+ }
+]
