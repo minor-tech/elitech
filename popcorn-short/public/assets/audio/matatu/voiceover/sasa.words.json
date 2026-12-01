@@ -1,0 +1,17 @@
+[
+ {
+  "text": "Now",
+  "startMs": 0.0,
+  "endMs": 200.0
+ },
+ {
+  "text": "we",
+  "startMs": 200.0,
+  "endMs": 360.0
+ },
+ {
+  "text": "stop.",
+  "startMs": 360.0,
+  "endMs": 560.0
+ }
+]

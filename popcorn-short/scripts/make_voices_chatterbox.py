@@ -51,6 +51,13 @@ CHARACTERS = {
     "saliva": {"fixed_pitch": 1.3, "exag": 0.85, "cfg": 0.3},  # upbeat lifeguard
     # Quiet Tooth short
     "quiet": {"fixed_pitch": 1.2, "exag": 0.45, "cfg": 0.45},  # smug, flat, deadpan
+    # Matatu short
+    "kevo": {"fixed_pitch": 1.15, "exag": 0.85, "cfg": 0.3},  # desperate passenger
+    "conductor": {"fixed_pitch": 0.95, "exag": 1.0, "cfg": 0.35},  # gruff, ANGRY
+    "mama": {"fixed_pitch": 1.2, "exag": 0.8, "cfg": 0.3},  # nosy big mama
+    "poop": {"fixed_pitch": 1.4, "exag": 0.95, "cfg": 0.3},  # rowdy mob leader
+    "tiny": {"fixed_pitch": 1.6, "exag": 0.7, "cfg": 0.3},  # sneaky little one
+    "anus": {"fixed_pitch": 1.25, "exag": 0.9, "cfg": 0.3},  # stressed bouncer-door
 }
 # ---- Acting per line (from the script's directions) ----------------------------
 # exaggeration: 0.25 flat ... 0.5 default ... 1.0+ over the top

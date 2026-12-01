@@ -1,0 +1,22 @@
+[
+ {
+  "text": "Just",
+  "startMs": 0.0,
+  "endMs": 180.0
+ },
+ {
+  "text": "one",
+  "startMs": 180.0,
+  "endMs": 380.0
+ },
+ {
+  "text": "minute",
+  "startMs": 380.0,
+  "endMs": 660.0
+ },
+ {
+  "text": "please.",
+  "startMs": 660.0,
+  "endMs": 940.0
+ }
+]

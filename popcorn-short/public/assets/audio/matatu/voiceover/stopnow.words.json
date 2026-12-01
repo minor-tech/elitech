@@ -1,0 +1,27 @@
+[
+ {
+  "text": "Conductor,",
+  "startMs": 0.0,
+  "endMs": 340.0
+ },
+ {
+  "text": "you",
+  "startMs": 560.0,
+  "endMs": 620.0
+ },
+ {
+  "text": "can",
+  "startMs": 620.0,
+  "endMs": 740.0
+ },
+ {
+  "text": "stop",
+  "startMs": 740.0,
+  "endMs": 920.0
+ },
+ {
+  "text": "now.",
+  "startMs": 920.0,
+  "endMs": 1160.0
+ }
+]

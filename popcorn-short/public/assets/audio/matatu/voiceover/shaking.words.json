@@ -1,0 +1,22 @@
+[
+ {
+  "text": "Why",
+  "startMs": 0.0,
+  "endMs": 180.0
+ },
+ {
+  "text": "are",
+  "startMs": 180.0,
+  "endMs": 340.0
+ },
+ {
+  "text": "you",
+  "startMs": 340.0,
+  "endMs": 460.0
+ },
+ {
+  "text": "shaking?",
+  "startMs": 460.0,
+  "endMs": 700.0
+ }
+]

@@ -1,0 +1,22 @@
+[
+ {
+  "text": "Hue.",
+  "startMs": 0.0,
+  "endMs": 160.0
+ },
+ {
+  "text": "The",
+  "startMs": 540.0,
+  "endMs": 780.0
+ },
+ {
+  "text": "wave",
+  "startMs": 780.0,
+  "endMs": 900.0
+ },
+ {
+  "text": "passed.",
+  "startMs": 900.0,
+  "endMs": 1180.0
+ }
+]

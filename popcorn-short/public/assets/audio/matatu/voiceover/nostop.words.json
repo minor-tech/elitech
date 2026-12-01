@@ -1,0 +1,32 @@
+[
+ {
+  "text": "Stop",
+  "startMs": 0.0,
+  "endMs": 200.0
+ },
+ {
+  "text": "where.",
+  "startMs": 200.0,
+  "endMs": 440.0
+ },
+ {
+  "text": "It's",
+  "startMs": 720.0,
+  "endMs": 860.0
+ },
+ {
+  "text": "midnight.",
+  "startMs": 860.0,
+  "endMs": 1000.0
+ },
+ {
+  "text": "Hold",
+  "startMs": 1480.0,
+  "endMs": 1580.0
+ },
+ {
+  "text": "it.",
+  "startMs": 1580.0,
+  "endMs": 1780.0
+ }
+]

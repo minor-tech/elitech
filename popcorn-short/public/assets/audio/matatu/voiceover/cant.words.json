@@ -1,0 +1,22 @@
+[
+ {
+  "text": "I",
+  "startMs": 0.0,
+  "endMs": 160.0
+ },
+ {
+  "text": "can't",
+  "startMs": 160.0,
+  "endMs": 520.0
+ },
+ {
+  "text": "hold",
+  "startMs": 520.0,
+  "endMs": 700.0
+ },
+ {
+  "text": "you.",
+  "startMs": 700.0,
+  "endMs": 940.0
+ }
+]

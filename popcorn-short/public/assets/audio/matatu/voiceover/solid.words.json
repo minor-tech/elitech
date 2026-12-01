@@ -1,0 +1,22 @@
+[
+ {
+  "text": "You're",
+  "startMs": 0.0,
+  "endMs": 200.0
+ },
+ {
+  "text": "solid,",
+  "startMs": 200.0,
+  "endMs": 540.0
+ },
+ {
+  "text": "nice",
+  "startMs": 840.0,
+  "endMs": 1080.0
+ },
+ {
+  "text": "try.",
+  "startMs": 1080.0,
+  "endMs": 1380.0
+ }
+]

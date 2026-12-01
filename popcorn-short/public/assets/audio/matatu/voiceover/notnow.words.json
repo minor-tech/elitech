@@ -1,0 +1,32 @@
+[
+ {
+  "text": "Not",
+  "startMs": 0.0,
+  "endMs": 180.0
+ },
+ {
+  "text": "now,",
+  "startMs": 180.0,
+  "endMs": 400.0
+ },
+ {
+  "text": "we're",
+  "startMs": 740.0,
+  "endMs": 840.0
+ },
+ {
+  "text": "in",
+  "startMs": 840.0,
+  "endMs": 920.0
+ },
+ {
+  "text": "a",
+  "startMs": 920.0,
+  "endMs": 980.0
+ },
+ {
+  "text": "multitude.",
+  "startMs": 980.0,
+  "endMs": 1200.0
+ }
+]

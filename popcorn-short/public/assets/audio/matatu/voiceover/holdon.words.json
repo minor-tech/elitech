@@ -1,0 +1,17 @@
+[
+ {
+  "text": "Hold",
+  "startMs": 0.0,
+  "endMs": 160.0
+ },
+ {
+  "text": "on,",
+  "startMs": 160.0,
+  "endMs": 300.0
+ },
+ {
+  "text": "everybody.",
+  "startMs": 420.0,
+  "endMs": 600.0
+ }
+]

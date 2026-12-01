@@ -1,0 +1,22 @@
+[
+ {
+  "text": "Open",
+  "startMs": 0.0,
+  "endMs": 200.0
+ },
+ {
+  "text": "up,",
+  "startMs": 200.0,
+  "endMs": 400.0
+ },
+ {
+  "text": "open",
+  "startMs": 600.0,
+  "endMs": 760.0
+ },
+ {
+  "text": "up.",
+  "startMs": 760.0,
+  "endMs": 1040.0
+ }
+]

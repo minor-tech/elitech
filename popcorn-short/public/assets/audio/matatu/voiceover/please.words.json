@@ -1,0 +1,37 @@
+[
+ {
+  "text": "conductor.",
+  "startMs": 0.0,
+  "endMs": 400.0
+ },
+ {
+  "text": "Please",
+  "startMs": 700.0,
+  "endMs": 840.0
+ },
+ {
+  "text": "stop.",
+  "startMs": 840.0,
+  "endMs": 1120.0
+ },
+ {
+  "text": "I",
+  "startMs": 1280.0,
+  "endMs": 1300.0
+ },
+ {
+  "text": "need",
+  "startMs": 1300.0,
+  "endMs": 1420.0
+ },
+ {
+  "text": "a",
+  "startMs": 1420.0,
+  "endMs": 1520.0
+ },
+ {
+  "text": "toilet.",
+  "startMs": 1520.0,
+  "endMs": 1720.0
+ }
+]

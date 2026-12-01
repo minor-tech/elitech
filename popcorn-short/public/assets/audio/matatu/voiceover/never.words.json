@@ -1,0 +1,17 @@
+[
+ {
+  "text": "Now",
+  "startMs": 0.0,
+  "endMs": 180.0
+ },
+ {
+  "text": "or",
+  "startMs": 180.0,
+  "endMs": 320.0
+ },
+ {
+  "text": "never.",
+  "startMs": 320.0,
+  "endMs": 560.0
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "text": "One",
+  "startMs": 0.0,
+  "endMs": 160.0
+ },
+ {
+  "text": "more",
+  "startMs": 160.0,
+  "endMs": 300.0
+ },
+ {
+  "text": "word",
+  "startMs": 300.0,
+  "endMs": 660.0
+ },
+ {
+  "text": "and",
+  "startMs": 660.0,
+  "endMs": 820.0
+ },
+ {
+  "text": "you",
+  "startMs": 820.0,
+  "endMs": 1020.0
+ },
+ {
+  "text": "walk.",
+  "startMs": 1020.0,
+  "endMs": 1380.0
+ }
+]

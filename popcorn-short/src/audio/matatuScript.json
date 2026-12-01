@@ -1,0 +1,120 @@
+{
+  "_doc": "Matatu short. pause = frames of action before the line. Beats in src/matatu/Scene.tsx derive from these lines.",
+  "tail": 130,
+  "lines": [
+    {
+      "id": "please",
+      "character": "kevo",
+      "pause": 40,
+      "text": "Conductor! Please stop, I need a toilet!"
+    },
+    {
+      "id": "nostop",
+      "character": "conductor",
+      "pause": 4,
+      "text": "Stop WHERE?! It's midnight! Hold it!"
+    },
+    {
+      "id": "letout",
+      "character": "poop",
+      "pause": 26,
+      "text": "Are you letting us OUT or not?!"
+    },
+    {
+      "id": "notnow",
+      "character": "anus",
+      "pause": 4,
+      "text": "Not now! We're in a matatu!"
+    },
+    {
+      "id": "openup",
+      "character": "poop",
+      "pause": 4,
+      "text": "Open up! Open up!"
+    },
+    {
+      "id": "oof",
+      "character": "anus",
+      "pause": 30,
+      "text": "Oof! Stop PUSHING!"
+    },
+    {
+      "id": "shaking",
+      "character": "mama",
+      "pause": 24,
+      "text": "Why are you shaking?"
+    },
+    {
+      "id": "nothing",
+      "character": "kevo",
+      "pause": 4,
+      "text": "...Nothing."
+    },
+    {
+      "id": "gas",
+      "character": "tiny",
+      "pause": 24,
+      "text": "Psst... I'm just gas. Let me out?"
+    },
+    {
+      "id": "solid",
+      "character": "anus",
+      "pause": 10,
+      "text": "You're SOLID. Nice try!"
+    },
+    {
+      "id": "oneminute",
+      "character": "kevo",
+      "pause": 26,
+      "text": "Just ONE minute, please!"
+    },
+    {
+      "id": "walk",
+      "character": "conductor",
+      "pause": 4,
+      "text": "One more word and you WALK!"
+    },
+    {
+      "id": "wait",
+      "character": "poop",
+      "pause": 20,
+      "text": "Fine. We'll wait."
+    },
+    {
+      "id": "wave",
+      "character": "anus",
+      "pause": 6,
+      "text": "Phew. The wave passed."
+    },
+    {
+      "id": "holdon",
+      "character": "conductor",
+      "pause": 30,
+      "text": "Hold on, everybody!"
+    },
+    {
+      "id": "never",
+      "character": "poop",
+      "pause": 40,
+      "text": "NOW OR NEVER!"
+    },
+    {
+      "id": "cant",
+      "character": "anus",
+      "pause": 2,
+      "text": "I can't HOLD you!"
+    },
+    {
+      "id": "stopnow",
+      "character": "kevo",
+      "pause": 80,
+      "text": "Conductor... you can stop now."
+    },
+    {
+      "id": "sasa",
+      "character": "conductor",
+      "pause": 14,
+      "text": "NOW we stop!"
+    }
+  ]
+}

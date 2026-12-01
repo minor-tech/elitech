@@ -1,0 +1,32 @@
+[
+ {
+  "text": "I'm",
+  "startMs": 0.0,
+  "endMs": 700.0
+ },
+ {
+  "text": "just",
+  "startMs": 700.0,
+  "endMs": 820.0
+ },
+ {
+  "text": "gas.",
+  "startMs": 820.0,
+  "endMs": 1100.0
+ },
+ {
+  "text": "Let",
+  "startMs": 1460.0,
+  "endMs": 1600.0
+ },
+ {
+  "text": "me",
+  "startMs": 1600.0,
+  "endMs": 1740.0
+ },
+ {
+  "text": "out.",
+  "startMs": 1740.0,
+  "endMs": 1940.0
+ }
+]
