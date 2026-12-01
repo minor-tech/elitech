@@ -4,7 +4,10 @@ import {HEIGHT, WIDTH, clamp} from '../theme';
 import {dialogue} from '../audio/lemonDialogue';
 import timings from '../audio/lemonTimings.json';
 import {CAPTION_FONT, X} from '../enamelv3/style';
-import {B, LemonScene} from './Scene';
+import {B, Lemon, LemonScene, Toothbrush} from './Scene';
+import {ShadeDefs, XTooth} from '../enamelv3/XTooth';
+import {Cavity} from '../enamelv3/Backdrop';
+import {SoftShadeDefs} from '../gap/Props';
 
 type TL = Record<string, {durationFrames: number; words: {text: string; frame: number}[]; voicedTo: number}>;
 const T = timings as unknown as TL;
@@ -130,3 +133,42 @@ export const LemonShort: React.FC = () => (
     <Captions />
   </AbsoluteFill>
 );
+
+// ---------------------------------------------------------------- thumbnail
+export const LemonThumb: React.FC = () => {
+  const LG = 1320;
+  const k = 1.7;
+  return (
+    <AbsoluteFill style={{backgroundColor: X.bgDark}}>
+      <svg width={WIDTH} height={HEIGHT} viewBox={`0 0 ${WIDTH} ${HEIGHT}`}>
+        <ShadeDefs />
+        <SoftShadeDefs />
+        <Cavity />
+        <path d="M 560 -100 L 900 -100 L 1100 1300 L 380 1300 Z" fill="#FFF3B0" opacity={0.16} />
+        <rect x={-60} y={LG + 70} width={1200} height={700} fill={X.bone} stroke={X.line} strokeWidth={6} />
+        <XTooth left={330 - 200 * k} top={LG - 320 * k} scale={k} shade pulp={false} erosion={0.45} eyes="wide" brows="worried" mouth="yell" arms="flex" sweat={3} look={[18, -20]} frame={4} />
+        <rect x={-60} y={LG} width={1200} height={110} fill={X.gum} stroke={X.line} strokeWidth={6} />
+        <Lemon x={760} y={760} s={1.12} f={0} />
+        {/* the brush, crossed out */}
+        <Toothbrush x={720} y={1170} rot={-30} s={1.0} />
+        <g transform="translate(720 1120)">
+          <circle r={170} fill="none" stroke="#E8202A" strokeWidth={30} />
+          <line x1={-120} y1={-120} x2={120} y2={120} stroke="#E8202A" strokeWidth={30} strokeLinecap="round" />
+        </g>
+        <g transform="translate(540 250)">
+          <rect x={-470} y={-120} width={940} height={240} rx={30} fill="#FFFFFF" stroke={X.ink} strokeWidth={10} />
+          <rect x={-470} y={-120} width={940} height={64} rx={30} fill={X.red} stroke={X.ink} strokeWidth={10} />
+          <text x={-180} y={50} textAnchor="end" dominantBaseline="middle" fontFamily={CAPTION_FONT} fontSize={112} fill="#FFFFFF" stroke={X.ink} strokeWidth={18} paintOrder="stroke">
+            STOP
+          </text>
+          <text x={-150} y={50} textAnchor="start" dominantBaseline="middle" fontFamily={CAPTION_FONT} fontSize={112} fill={X.gold} stroke={X.ink} strokeWidth={18} paintOrder="stroke">
+            BRUSHING?!
+          </text>
+        </g>
+      </svg>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1690, transform: 'translateY(-50%) skewX(-6deg)', textAlign: 'center', fontFamily: CAPTION_FONT, fontSize: 180, color: X.gold, WebkitTextStroke: `18px ${X.ink}`, paintOrder: 'stroke fill'}}>
+        SOUR!
+      </div>
+    </AbsoluteFill>
+  );
+};

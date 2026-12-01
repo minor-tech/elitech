@@ -1,0 +1,32 @@
+[
+ {
+  "text": "Quick,",
+  "startMs": 0.0,
+  "endMs": 160.0
+ },
+ {
+  "text": "brush",
+  "startMs": 440.0,
+  "endMs": 600.0
+ },
+ {
+  "text": "it",
+  "startMs": 600.0,
+  "endMs": 820.0
+ },
+ {
+  "text": "or",
+  "startMs": 820.0,
+  "endMs": 1020.0
+ },
+ {
+  "text": "rinse",
+  "startMs": 1020.0,
+  "endMs": 1180.0
+ },
+ {
+  "text": "it.",
+  "startMs": 1180.0,
+  "endMs": 1360.0
+ }
+]

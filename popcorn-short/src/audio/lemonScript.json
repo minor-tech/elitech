@@ -1,6 +1,6 @@
 {
   "_doc": "Stop Brushing After Lemons! pause = frames of action before the line. Beats in src/lemon/Scene.tsx derive from these lines. Ledger: SCRIPT-lemon.md",
-  "tail": 120,
+  "tail": 140,
   "lines": [
     {
       "id": "sour",
@@ -11,7 +11,7 @@
     {
       "id": "first",
       "character": "mo",
-      "pause": 8,
+      "pause": 16,
       "text": "You touch it first!"
     },
     {
@@ -23,43 +23,67 @@
     {
       "id": "alert",
       "character": "brain",
-      "pause": 40,
+      "pause": 50,
       "text": "Acid alert! Enamel's going soft!"
+    },
+    {
+      "id": "minerals",
+      "character": "brain",
+      "pause": 22,
+      "text": "Acid pulls minerals right out of your enamel."
+    },
+    {
+      "id": "quiz",
+      "character": "brain",
+      "pause": 44,
+      "text": "Quick! Brush it, or rinse it?"
     },
     {
       "id": "brush",
       "character": "mo",
-      "pause": 46,
+      "pause": 64,
       "text": "Relax. I'll just brush it off!"
     },
     {
       "id": "stop",
       "character": "brain",
-      "pause": 14,
+      "pause": 20,
       "text": "STOP! Not yet!"
     },
     {
       "id": "scrub",
       "character": "brain",
-      "pause": 42,
+      "pause": 52,
       "text": "Brush now, and you scrub soft enamel away."
+    },
+    {
+      "id": "ow",
+      "character": "mo",
+      "pause": 30,
+      "text": "Ow! My enamel!"
     },
     {
       "id": "saliva",
       "character": "saliva",
-      "pause": 52,
+      "pause": 60,
       "text": "Give me thirty minutes. I'll harden you back up!"
+    },
+    {
+      "id": "stronger",
+      "character": "lefty",
+      "pause": 20,
+      "text": "Ooh, I feel stronger already!"
     },
     {
       "id": "rule",
       "character": "brain",
-      "pause": 26,
+      "pause": 42,
       "text": "Rinse with water. Wait thirty minutes. Then brush."
     },
     {
       "id": "again",
       "character": "tongue",
-      "pause": 50,
+      "pause": 60,
       "text": "...is that ANOTHER lemon?"
     }
   ]

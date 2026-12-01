@@ -6,7 +6,7 @@ import {EnamelShortV3} from './enamelv3/EnamelShortV3';
 import {GAP_FRAMES, GapShort} from './gap/GapShort';
 import {GAP3_FRAMES, GapShortV3} from './gap3/GapShortV3';
 import {QUIET_FRAMES, QuietShort, QuietThumb} from './quiet/QuietShort';
-import {LEMON_FRAMES, LemonShort} from './lemon/LemonShort';
+import {LEMON_FRAMES, LemonShort, LemonThumb} from './lemon/LemonShort';
 import {SODA_FRAMES, SodaShort} from './soda/SodaShort';
 import {FPS, HEIGHT, TOTAL_FRAMES, WIDTH} from './theme';
 
@@ -25,6 +25,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="GapShortV3" component={GapShortV3} durationInFrames={GAP3_FRAMES} fps={FPS} width={WIDTH} height={HEIGHT} />
     <Composition id="QuietShort" component={QuietShort} durationInFrames={QUIET_FRAMES} fps={FPS} width={WIDTH} height={HEIGHT} />
     <Composition id="LemonShort" component={LemonShort} durationInFrames={LEMON_FRAMES} fps={FPS} width={WIDTH} height={HEIGHT} />
+    <Still id="LemonThumb" component={LemonThumb} width={WIDTH} height={HEIGHT} />
     <Still id="QuietThumb" component={QuietThumb} width={WIDTH} height={HEIGHT} />
     {/* Video #4: "Your Teeth When You Sip Soda All Day" */}
     <Composition id="SodaShort" component={SodaShort} durationInFrames={SODA_FRAMES} fps={FPS} width={WIDTH} height={HEIGHT} />

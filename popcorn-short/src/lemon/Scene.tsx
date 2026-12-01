@@ -48,7 +48,12 @@ export const B = (() => {
     wave: [squeeze + 6, squeeze + 40] as const,
     dial: L('alert').from + 8,
     needle: [L('alert').from + 14, L('alert').from + 34] as const,
-    dialOut: L('alert').to + 12,
+    dialOut: Math.min(L('alert').to + 12, L('minerals').from - 8),
+    minerals: [L('minerals').from - 8, L('quiz').from - 6] as const,
+    quiz: [L('quiz').from - 6, L('brush').from - 26] as const,
+    countdown: [L('quiz').to, L('quiz').to + 12, L('quiz').to + 24] as const,
+    ow: L('ow').from - 2,
+    stronger: [L('stronger').from - 4, L('stronger').to + 6] as const,
     draw: L('brush').from - 26,
     glint: L('brush').from - 6,
     stopHQ,
@@ -88,7 +93,7 @@ const blink = (f: number, seed: string, e: XEyes): XEyes => {
 };
 
 // ======================================================================= props
-const Lemon: React.FC<{x: number; y: number; s: number; f: number; squeeze?: number; face?: Face}> = ({x, y, s, f, squeeze = 0, face}) => {
+export const Lemon: React.FC<{x: number; y: number; s: number; f: number; squeeze?: number; face?: Face}> = ({x, y, s, f, squeeze = 0, face}) => {
   const sx = 1 + squeeze * 0.35;
   const sy = 1 - squeeze * 0.3;
   return (
@@ -107,7 +112,7 @@ const Lemon: React.FC<{x: number; y: number; s: number; f: number; squeeze?: num
   );
 };
 
-const Toothbrush: React.FC<{x: number; y: number; rot: number; s?: number; glint?: number}> = ({x, y, rot, s = 1, glint = 0}) => (
+export const Toothbrush: React.FC<{x: number; y: number; rot: number; s?: number; glint?: number}> = ({x, y, rot, s = 1, glint = 0}) => (
   <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
     <rect x={-22} y={-40} width={44} height={420} rx={22} fill="#3FA2F7" stroke={X.ink} strokeWidth={8} />
     <rect x={-10} y={40} width={20} height={250} rx={10} fill="#8FD0FF" opacity={0.8} />
@@ -210,7 +215,9 @@ const Mouth: React.FC<{f: number; gray?: boolean}> = ({f}) => {
       ? {eyes: 'squeeze', brows: 'angry', mouth: 'yell', arms: 'panic'}
       : acid
         ? {eyes: 'wide', brows: 'worried', mouth: 'o', arms: 'panic'}
-        : happy
+        : f >= B.stronger[0] && f < B.stronger[1]
+          ? {eyes: 'open', brows: 'proud', mouth: 'grin', arms: 'flex'}
+          : happy
           ? {eyes: blink(f, 'lefty', 'open'), brows: 'none', mouth: 'grin', arms: 'rest'}
           : {eyes: blink(f, 'lefty', 'half'), brows: 'none', mouth: 'smile', arms: 'rest'};
   const wave = interpolate(f, B.wave, [0, 1], clamp);
@@ -261,10 +268,14 @@ const Mouth: React.FC<{f: number; gray?: boolean}> = ({f}) => {
       {salivaOn && (
         <g>
           {f < B.saliva + 34 && <Wave t={interpolate(f, [B.saliva, B.saliva + 34], [0, 1], clamp)} color="#8FD8FF" />}
-          <Saliva x={1340 - salivaIn * 540} y={720} s={1.3} rot={-8} f={f} wipe eyes="open" mouth="grin" brows="proud" look={[-12, 6]} talk={talkOf(f, 'saliva')} />
+          <Saliva x={1340 - salivaIn * 540 - interpolate(f, [B.saliva + 34, B.rule - 6], [0, 560], {...clamp, easing: Easing.inOut(Easing.quad)})} y={720 + Math.sin(f * 0.25) * 14} s={1.3} rot={-8} f={f} wipe eyes="open" mouth="grin" brows="proud" look={[-12, 6]} talk={talkOf(f, 'saliva')} />
         </g>
       )}
-      {happy && [0, 1, 2].map((i) => <Twinkle key={i} x={[LEFT_X + 60, MO_X - 90, RIGHT_X - 40][i]} y={LG - 330} s={Math.max(0, Math.sin((f - B.saliva - 30 + i * 8) * 0.18)) * 1.1} />)}
+      {happy && [0, 1, 2].map((i) => {
+        // each tooth sparkles as Saliva passes over it (right to left)
+        const passAt = interpolate(i, [0, 2], [B.rule - 20, B.saliva + 40]);
+        return f >= passAt ? <Twinkle key={i} x={[LEFT_X + 60, MO_X - 90, RIGHT_X - 40][i]} y={LG - 330} s={Math.max(0.4, Math.sin((f - passAt) * 0.2)) * 1.1} /> : null;
+      })}
     </g>
   );
 };
@@ -324,7 +335,7 @@ const Scrub: React.FC<{f: number}> = ({f}) => {
   return (
     <g>
       <Cavity />
-      <XTooth left={left} top={top} scale={k} shade pulp={false} frame={f} erosion={0.5} eyes="squeeze" brows="worried" mouth="grit" arms="none" />
+      <XTooth left={left} top={top} scale={k} shade pulp={false} frame={f} erosion={0.5} eyes="squeeze" brows="worried" mouth={f >= B.ow ? 'yell' : 'grit'} arms="none" talk={talkOf(f, 'mo')} />
       {f > B.scrub + 10 &&
         flakes.map((p, i) => <rect key={i} x={p.x} y={p.y} width={p.r * 2} height={p.r * 1.4} rx={3} fill="#F4F1E8" stroke="#C9BFAA" strokeWidth={2} opacity={p.o} transform={`rotate(${p.rot} ${p.x} ${p.y})`} />)}
       <Toothbrush x={540 + stroke * 170} y={330} rot={-90 + stroke * 6} s={1.15} />
@@ -332,6 +343,74 @@ const Scrub: React.FC<{f: number}> = ({f}) => {
         Soft enamel
       </text>
       <path d="M 540 1120 Q 560 900 470 700" stroke="#FFFFFF" strokeWidth={10} fill="none" strokeLinecap="round" markerEnd="url(#lArrow)" opacity={sp(f, B.scrub + 12)} />
+    </g>
+  );
+};
+
+// ======================================================================= minerals cutaway: acid pulls crystals out of the enamel
+const Minerals: React.FC<{f: number}> = ({f}) => {
+  const t0 = B.minerals[0];
+  const top = 980;
+  const hex = (cx: number, cy: number, r: number) => `M ${cx + r} ${cy} L ${cx + r / 2} ${cy + r * 0.866} L ${cx - r / 2} ${cy + r * 0.866} L ${cx - r} ${cy} L ${cx - r / 2} ${cy - r * 0.866} L ${cx + r / 2} ${cy - r * 0.866} Z`;
+  const cells: {x: number; y: number; row: number; i: number}[] = [];
+  for (let row = 0; row < 7; row++) for (let i = 0; i < 12; i++) cells.push({x: 40 + i * 92 + (row % 2) * 46, y: top + 40 + row * 80, row, i});
+  return (
+    <g>
+      <Cavity />
+      {/* acid on top */}
+      <rect x={-60} y={-60} width={1200} height={top + 60} fill="#F3D64B" />
+      <rect x={-60} y={-60} width={1200} height={top + 60} fill="url(#lAcid)" />
+      {Array.from({length: 18}).map((_, i) => {
+        const t = ((f * 1.2 + i * 13) % 50) / 50;
+        return <circle key={i} cx={40 + random(`mb${i}`) * 1000} cy={top - 20 - t * 700} r={6 + (i % 4) * 4} fill="none" stroke="#FFFFFF" strokeWidth={4} opacity={(1 - t) * 0.8} />;
+      })}
+      {/* enamel: a wall of mineral crystals */}
+      <rect x={-60} y={top} width={1200} height={1000} fill="#E9E2CF" stroke={X.line} strokeWidth={8} />
+      {cells.map((c) => {
+        const loose = c.row === 0 && c.i % 2 === 0;
+        const lift = loose ? Math.max(0, f - t0 - 16 - c.i * 3) : 0;
+        if (lift > 70) return null;
+        return <path key={`${c.row}-${c.i}`} d={hex(c.x + Math.sin(lift * 0.2 + c.i) * lift * 0.6, c.y - lift * 9, 40)} fill="#FFFFFF" stroke="#C9BFAA" strokeWidth={4} opacity={loose ? 1 - lift / 70 : 1} />;
+      })}
+      <Googly x={540} y={1230} s={1.6} eyes="wide" brows="worried" mouth="o" look={[0, -24]} />
+      <text x={540} y={260} textAnchor="middle" dominantBaseline="middle" fontFamily={fontFamily} fontWeight={700} fontSize={76} fill={X.white} stroke={X.ink} strokeWidth={14} paintOrder="stroke" strokeLinejoin="round" transform={`translate(540 260) scale(${sp(f, t0 + 18)}) translate(-540 -260)`}>
+        Minerals leaving!
+      </text>
+      <path d="M 540 320 Q 600 520 520 760" stroke="#FFFFFF" strokeWidth={10} fill="none" strokeLinecap="round" markerEnd="url(#lArrow)" opacity={sp(f, t0 + 22)} />
+    </g>
+  );
+};
+
+const Quiz: React.FC<{f: number}> = ({f}) => {
+  if (f < B.quiz[0] || f >= B.quiz[1]) return null;
+  const n = f >= B.countdown[2] ? 1 : f >= B.countdown[1] ? 2 : f >= B.countdown[0] ? 3 : null;
+  const last = [...B.countdown].reverse().find((c) => f >= c) ?? B.quiz[0];
+  const badge = (x: number, ch: string, label: string, d: number, icon: React.ReactNode) => (
+    <g transform={`translate(${x} 640) scale(${sp(f, B.quiz[0] + d)})`}>
+      <rect x={-200} y={-150} width={400} height={300} rx={34} fill="#FFFFFF" stroke={X.ink} strokeWidth={9} />
+      <circle cx={-160} cy={-120} r={56} fill={X.gold} stroke={X.ink} strokeWidth={8} />
+      <text x={-160} y={-114} textAnchor="middle" dominantBaseline="middle" fontFamily={CAPTION_FONT} fontSize={72} fill={X.ink}>
+        {ch}
+      </text>
+      <g transform="translate(20 -10)">{icon}</g>
+      <text x={0} y={110} textAnchor="middle" dominantBaseline="middle" fontFamily={CAPTION_FONT} fontSize={60} fill={X.ink}>
+        {label}
+      </text>
+    </g>
+  );
+  return (
+    <g>
+      <Big text="BRUSH OR RINSE?" x={540} y={250} size={104} color="#FFFFFF" s={sp(f, B.quiz[0])} />
+      {badge(275, 'A', 'BRUSH', 4, <g transform="scale(0.36)"><Toothbrush x={0} y={60} rot={-60} /></g>)}
+      {badge(805, 'B', 'RINSE', 8, <g transform="scale(0.8)"><Glass x={0} y={0} tip={0} f={f} /></g>)}
+      {n !== null && (
+        <g transform={`translate(540 395) scale(${0.8 + 0.2 * sp(f, last)})`}>
+          <circle r={70} fill="#FFFFFF" stroke={X.ink} strokeWidth={10} />
+          <text y={8} textAnchor="middle" dominantBaseline="middle" fontFamily={CAPTION_FONT} fontSize={96} fill={X.red}>
+            {n}
+          </text>
+        </g>
+      )}
     </g>
   );
 };
@@ -413,13 +492,14 @@ export const LemonScene: React.FC = () => {
   const inHQ = f >= B.stopHQ && f < B.freeze;
   const inFreeze = f >= B.freeze && f < B.scrub;
   const inScrub = f >= B.scrub && f < B.saliva;
+  const inMinerals = f >= B.minerals[0] && f < B.minerals[1];
   // camera: punch in on the fight, the dial, the hero pose
   const punch = f >= B.shoves[0] - 6 && f < B.squeeze ? 1.12 : f >= B.draw && f < B.stopHQ ? 1.18 : 1;
   const cy = f >= B.draw && f < B.stopHQ ? 940 : 1000;
   const shakeAmp = f < 34 ? 0 : B.shoves.some((s) => f0 >= s && f0 < s + 6) ? 10 : f0 >= B.slam && f0 < B.slam + 8 ? 14 : inTongue && f < B.backOut && f >= B.lick ? 6 : 0;
   const sx = shakeAmp ? (random(`lsx${f0}`) - 0.5) * 2 * shakeAmp : 0;
   const sy = shakeAmp ? (random(`lsy${f0}`) - 0.5) * 2 * shakeAmp : 0;
-  const whipAt = [B.tongue, B.backOut, B.stopHQ, B.scrub, B.again].find((w) => f >= w && f < w + 5);
+  const whipAt = [B.tongue, B.backOut, B.minerals[0], B.minerals[1], B.stopHQ, B.scrub, B.again].find((w) => f >= w && f < w + 5);
   const whip = whipAt === undefined ? 0 : (1 - (f - whipAt) / 5) ** 2 * 900;
   const freezeFrame = B.freeze - 1; // the hero pose, stopped dead
   const dialS = f >= B.dial && f < B.dialOut ? Math.min(sp(f, B.dial, {mass: 1, damping: 9}), interpolate(f, [B.dialOut - 8, B.dialOut], [1, 0], clamp)) : 0;
@@ -433,6 +513,10 @@ export const LemonScene: React.FC = () => {
         <marker id="lArrow" viewBox="0 0 10 10" refX={5} refY={5} markerWidth={4} markerHeight={4} orient="auto-start-reverse">
           <path d="M 0 0 L 10 5 L 0 10 z" fill="#FFFFFF" stroke={X.ink} strokeWidth={1} />
         </marker>
+        <linearGradient id="lAcid" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#FFF4A8" stopOpacity={0.6} />
+          <stop offset="1" stopColor="#E0B92E" stopOpacity={0.4} />
+        </linearGradient>
         <filter id="lGray">
           <feColorMatrix type="saturate" values="0.15" />
         </filter>
@@ -449,7 +533,8 @@ export const LemonScene: React.FC = () => {
       )}
       {inHQ && <BrainRoom f={f} />}
       {inScrub && <Scrub f={f} />}
-      {!inTongue && !inHQ && !inScrub && (
+      {inMinerals && <Minerals f={f} />}
+      {!inTongue && !inHQ && !inScrub && !inMinerals && (
         <g>
           <Cavity />
           <g filter={inFreeze ? 'url(#lGray)' : undefined} transform={`translate(540 ${cy}) scale(${punch}) translate(-540 ${-cy})`}>
@@ -464,6 +549,7 @@ export const LemonScene: React.FC = () => {
           )}
           {dialS > 0 && f >= B.needle[1] && <Big text="Enamel softens below pH 5.5" x={540} y={660} size={60} color="#FFFFFF" s={sp(f, B.needle[1])} stroke={10} />}
           <RuleCards f={f} />
+          <Quiz f={f} />
         </g>
       )}
       <EndCard f={f} />
