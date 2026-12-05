@@ -365,7 +365,7 @@ def face_rig(parent, center, size=1.0, mouth_at=None, iris=(0.22, 0.12, 0.05)):
             tube(pts, 0.05 * s, dark, g)
         F['brows'][kind] = g
     mx, my, mz = mouth_at if mouth_at else (cx, cy, cz - 0.5 * s)
-    for kind in ('yell', 'o', 'grit', 'flat'):
+    for kind in ('yell', 'o', 'grit', 'flat', 'smile'):
         g = child_empty(parent, (mx, my, mz), f'mouth_{kind}')
         if kind == 'yell':
             sphere((0, -0.02 * s, -0.05 * s), (0.42 * s, 0.14 * s, 0.32 * s), mouthm, g)
@@ -376,6 +376,10 @@ def face_rig(parent, center, size=1.0, mouth_at=None, iris=(0.22, 0.12, 0.05)):
         elif kind == 'grit':
             sphere((0, -0.02 * s, 0), (0.4 * s, 0.12 * s, 0.14 * s), mouthm, g)
             box((0, -0.12 * s, 0), (0.36 * s, 0.04 * s, 0.09 * s), teeth, bevel=0.025 * s, parent=g)
+        elif kind == 'smile':  # open happy grin: dark D-shape with teeth on top and tongue
+            sphere((0, -0.02 * s, -0.08 * s), (0.36 * s, 0.12 * s, 0.22 * s), mouthm, g)
+            box((0, -0.11 * s, 0.07 * s), (0.27 * s, 0.04 * s, 0.05 * s), teeth, bevel=0.02 * s, parent=g)
+            sphere((0, -0.07 * s, -0.2 * s), (0.2 * s, 0.1 * s, 0.08 * s), tongue, g)
         else:
             tube([(-0.2 * s, -0.12 * s, 0.02 * s), (0, -0.14 * s, -0.02 * s), (0.2 * s, -0.12 * s, 0.02 * s)], 0.035 * s, dark, g)
         F['mouths'][kind] = g
