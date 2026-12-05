@@ -87,7 +87,7 @@ for k in range(4):
 lib.area((-3, -6, 6), (0, 0, 3), 900, 5, (1.0, 0.85, 0.75))
 lib.area((4, -4, 5), (1, 0, 3), 500, 3, (1.0, 0.4, 0.8))
 lib.area((0, 0.5, 6.5), (0, 0, 2), 500, 6, (0.3, 0.8, 1.0))
-cam = lib.camera((0.55, -9.6, 3.3), (0.55, 0, 3.15), lens=30, dof=(9.0, 9.0))
+cam = lib.camera((0.75, -10.6, 3.3), (0.75, 0, 3.1), lens=30, dof=(9.0, 9.0))
 CAM0 = cam.location.copy()
 
 
@@ -149,6 +149,7 @@ def update(f):
     MAMA['torso'].rotation_euler = (0, -0.25 * lean - 0.1 * turn, 0)
     MAMA['head'].rotation_euler = (0, 0, 0.45 * max(lean, turn))
     lib.set_pose(MAMA, 'nose' if ending and f >= B['turn'] + 10 else 'cross')
+    MAMA['arms']['nose'].rotation_euler = (0, 0.18 * math.sin(f * 0.7), 0)  # fanning the smell away
     if ending:
         lib.set_face(MAMA['F'], brows='worried', mouth='o', look=(1.2, 0), wide=1)
     elif lean > 0.3:
