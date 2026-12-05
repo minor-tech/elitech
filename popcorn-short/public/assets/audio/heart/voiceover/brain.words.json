@@ -1,47 +1,47 @@
 [
  {
-  "text": "and",
+  "text": "And",
   "startMs": 0.0,
-  "endMs": 100.0
+  "endMs": 280.0
  },
  {
   "text": "the",
-  "startMs": 100.0,
-  "endMs": 180.0
+  "startMs": 280.0,
+  "endMs": 400.0
  },
  {
-  "text": "brain",
-  "startMs": 180.0,
-  "endMs": 360.0
+  "text": "Brain",
+  "startMs": 400.0,
+  "endMs": 640.0
  },
  {
   "text": "spends",
-  "startMs": 360.0,
-  "endMs": 880.0
+  "startMs": 640.0,
+  "endMs": 1020.0
  },
  {
   "text": "half",
-  "startMs": 880.0,
-  "endMs": 1160.0
- },
- {
-  "text": "the",
-  "startMs": 1160.0,
+  "startMs": 1020.0,
   "endMs": 1340.0
  },
  {
-  "text": "night",
+  "text": "the",
   "startMs": 1340.0,
-  "endMs": 1480.0
+  "endMs": 1500.0
+ },
+ {
+  "text": "night",
+  "startMs": 1500.0,
+  "endMs": 1580.0
  },
  {
   "text": "watching",
-  "startMs": 1480.0,
-  "endMs": 1800.0
+  "startMs": 1580.0,
+  "endMs": 1860.0
  },
  {
   "text": "movies.",
-  "startMs": 1800.0,
-  "endMs": 2100.0
+  "startMs": 1860.0,
+  "endMs": 2200.0
  }
 ]

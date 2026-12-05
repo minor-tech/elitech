@@ -2,11 +2,11 @@
  {
   "text": "Except",
   "startMs": 0.0,
-  "endMs": 220.0
+  "endMs": 360.0
  },
  {
   "text": "me.",
-  "startMs": 220.0,
-  "endMs": 400.0
+  "startMs": 360.0,
+  "endMs": 740.0
  }
 ]

@@ -2,21 +2,21 @@
  {
   "text": "He",
   "startMs": 0.0,
-  "endMs": 380.0
+  "endMs": 100.0
  },
  {
   "text": "went",
-  "startMs": 380.0,
-  "endMs": 480.0
+  "startMs": 100.0,
+  "endMs": 220.0
  },
  {
   "text": "to",
-  "startMs": 480.0,
-  "endMs": 620.0
+  "startMs": 220.0,
+  "endMs": 320.0
  },
  {
   "text": "sleep.",
-  "startMs": 620.0,
-  "endMs": 780.0
+  "startMs": 320.0,
+  "endMs": 500.0
  }
 ]

@@ -2,21 +2,21 @@
  {
   "text": "Faster",
   "startMs": 0.0,
-  "endMs": 260.0
+  "endMs": 240.0
  },
  {
   "text": "beat,",
-  "startMs": 260.0,
-  "endMs": 480.0
+  "startMs": 240.0,
+  "endMs": 440.0
  },
  {
   "text": "shorter",
-  "startMs": 820.0,
-  "endMs": 1000.0
+  "startMs": 660.0,
+  "endMs": 840.0
  },
  {
   "text": "nap.",
-  "startMs": 1000.0,
-  "endMs": 1320.0
+  "startMs": 840.0,
+  "endMs": 1080.0
  }
 ]

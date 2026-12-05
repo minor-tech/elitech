@@ -2,31 +2,31 @@
  {
   "text": "3",
   "startMs": 0.0,
-  "endMs": 160.0
+  "endMs": 240.0
  },
  {
   "text": "billion",
-  "startMs": 160.0,
-  "endMs": 400.0
+  "startMs": 240.0,
+  "endMs": 680.0
  },
  {
   "text": "beats,",
-  "startMs": 400.0,
-  "endMs": 740.0
+  "startMs": 680.0,
+  "endMs": 1060.0
  },
  {
   "text": "zero",
-  "startMs": 1120.0,
-  "endMs": 1380.0
+  "startMs": 1340.0,
+  "endMs": 1560.0
  },
  {
   "text": "days",
-  "startMs": 1380.0,
-  "endMs": 1640.0
+  "startMs": 1560.0,
+  "endMs": 1860.0
  },
  {
   "text": "off.",
-  "startMs": 1640.0,
-  "endMs": 1920.0
+  "startMs": 1860.0,
+  "endMs": 2160.0
  }
 ]

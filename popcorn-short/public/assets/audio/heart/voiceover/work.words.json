@@ -2,51 +2,51 @@
  {
   "text": "Work",
   "startMs": 0.0,
-  "endMs": 200.0
+  "endMs": 160.0
  },
  {
   "text": "a",
-  "startMs": 200.0,
-  "endMs": 460.0
+  "startMs": 160.0,
+  "endMs": 320.0
  },
  {
   "text": "third",
-  "startMs": 460.0,
-  "endMs": 660.0
+  "startMs": 320.0,
+  "endMs": 420.0
  },
  {
   "text": "of",
-  "startMs": 660.0,
-  "endMs": 820.0
+  "startMs": 420.0,
+  "endMs": 540.0
  },
  {
   "text": "a",
-  "startMs": 820.0,
-  "endMs": 880.0
- },
- {
-  "text": "second,",
-  "startMs": 880.0,
-  "endMs": 1160.0
- },
- {
-  "text": "rest",
-  "startMs": 1720.0,
-  "endMs": 1720.0
- },
- {
-  "text": "half",
-  "startMs": 1720.0,
-  "endMs": 2060.0
- },
- {
-  "text": "a",
-  "startMs": 2060.0,
-  "endMs": 2220.0
+  "startMs": 540.0,
+  "endMs": 620.0
  },
  {
   "text": "second.",
-  "startMs": 2220.0,
-  "endMs": 2460.0
+  "startMs": 620.0,
+  "endMs": 820.0
+ },
+ {
+  "text": "Rest",
+  "startMs": 1100.0,
+  "endMs": 1260.0
+ },
+ {
+  "text": "half",
+  "startMs": 1260.0,
+  "endMs": 1500.0
+ },
+ {
+  "text": "a",
+  "startMs": 1500.0,
+  "endMs": 1620.0
+ },
+ {
+  "text": "second.",
+  "startMs": 1620.0,
+  "endMs": 1840.0
  }
 ]

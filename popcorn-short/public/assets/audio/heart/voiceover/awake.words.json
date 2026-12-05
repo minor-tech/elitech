@@ -2,46 +2,46 @@
  {
   "text": "Now",
   "startMs": 0.0,
-  "endMs": 120.0
+  "endMs": 140.0
  },
  {
   "text": "everyone",
-  "startMs": 120.0,
-  "endMs": 340.0
+  "startMs": 140.0,
+  "endMs": 480.0
  },
  {
   "text": "in",
-  "startMs": 340.0,
-  "endMs": 520.0
+  "startMs": 480.0,
+  "endMs": 640.0
  },
  {
   "text": "this",
-  "startMs": 520.0,
-  "endMs": 620.0
+  "startMs": 640.0,
+  "endMs": 740.0
  },
  {
   "text": "body",
-  "startMs": 620.0,
-  "endMs": 800.0
+  "startMs": 740.0,
+  "endMs": 940.0
  },
  {
   "text": "is",
-  "startMs": 800.0,
-  "endMs": 1000.0
+  "startMs": 940.0,
+  "endMs": 1100.0
  },
  {
   "text": "awake",
-  "startMs": 1000.0,
-  "endMs": 1160.0
+  "startMs": 1100.0,
+  "endMs": 1280.0
  },
  {
   "text": "all",
-  "startMs": 1160.0,
-  "endMs": 1420.0
+  "startMs": 1280.0,
+  "endMs": 1580.0
  },
  {
   "text": "night.",
-  "startMs": 1420.0,
-  "endMs": 1640.0
+  "startMs": 1580.0,
+  "endMs": 1800.0
  }
 ]

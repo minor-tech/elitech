@@ -57,6 +57,7 @@ VARIANTS = {
     'battery': ['A battery? Nope.', 'A battery?! Nope.'],
     'thing': ['Then he did the one thing nobody in this town ever tries...', 'Then he did the one thing nobody in this town ever tries?'],
     'exceptme': ['Except me.', 'Except... me.'],
+    'nap': ['I nap, between, every, beat.', 'I nap... between... every... beat.'],
 }
 norm = lambda s: ''.join(c for c in s.lower() if c.isalpha())
 
@@ -93,7 +94,8 @@ def tone_score(wav, words, spec):
         if end is None or before is None:
             notes.append(f'{pref}:-'); continue
         d = end - before
-        good = 0.5 < d * sign < 12  # bigger than an octave is a pitch-tracking glitch, not a real glide
+        # a rise bigger than an octave is a pitch-tracking jump, not a real glide; deep falls are real (creaky endings)
+        good = 0.5 < d < 12 if sign > 0 else d < -0.5
         score += (1 + min(abs(d), 6) / 6) if good else 0
         notes.append(f"{pref}:{d:+.1f}{'' if good else '!'}")
     return score, ' '.join(notes)
