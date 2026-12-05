@@ -254,6 +254,7 @@ const Captions: React.FC = () => {
 
 // ---------------------------------------------------------------- sound
 const a = (n: string) => `assets/audio/lib/${n}.mp3`;
+const voicedEnd = (id: string) => F0(id) + (T[id]?.voicedTo ?? 0);
 const beatVol = (f: number) => {
   const s = shotAt(f);
   if (s === 'lights' && f >= B.lightsout && f < B.lightsout + 26) return 0;
@@ -280,10 +281,10 @@ const CUES: {file: string; at: number; vol: number}[] = [
   {file: a('alert'), at: F0('awake') - 10, vol: 0.5}, // party
   {file: a('boing'), at: endCard, vol: 0.4},
   // the "huss huss" signature (as in the In-this-town refs): after the hook, back to work, the night climax, the outro
-  {file: 'assets/audio/heart/huss_hook.mp3', at: 96, vol: 0.9},
-  {file: 'assets/audio/heart/huss_short.mp3', at: 462, vol: 0.9},
-  {file: 'assets/audio/heart/huss_night.mp3', at: 1060, vol: 0.9},
-  {file: 'assets/audio/heart/huss_outro.mp3', at: 1493, vol: 0.9},
+  {file: 'assets/audio/heart/huss_hook.mp3', at: voicedEnd('except') + 2, vol: 0.9},
+  {file: 'assets/audio/heart/huss_short.mp3', at: voicedEnd('stop') + 2, vol: 0.9},
+  {file: 'assets/audio/heart/huss_night.mp3', at: voicedEnd('night') + 1, vol: 0.9},
+  {file: 'assets/audio/heart/huss_outro.mp3', at: voicedEnd('exceptme') + 4, vol: 0.9},
 ];
 const musicVol = (fr: number) => {
   if (fr >= B.lightsout && fr < B.lightsout + 20) return 0;
