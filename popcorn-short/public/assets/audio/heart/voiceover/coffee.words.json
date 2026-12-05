@@ -12,31 +12,31 @@
  {
   "text": "I've",
   "startMs": 400.0,
-  "endMs": 580.0
+  "endMs": 540.0
  },
  {
   "text": "got",
-  "startMs": 580.0,
-  "endMs": 680.0
+  "startMs": 540.0,
+  "endMs": 660.0
  },
  {
   "text": "a",
-  "startMs": 680.0,
-  "endMs": 760.0
+  "startMs": 660.0,
+  "endMs": 740.0
  },
  {
   "text": "secret.",
-  "startMs": 760.0,
-  "endMs": 940.0
+  "startMs": 740.0,
+  "endMs": 920.0
  },
  {
   "text": "Coffee?",
-  "startMs": 1220.0,
+  "startMs": 1260.0,
   "endMs": 1460.0
  },
  {
   "text": "Nope.",
-  "startMs": 1880.0,
-  "endMs": 2080.0
+  "startMs": 1840.0,
+  "endMs": 2060.0
  }
 ]

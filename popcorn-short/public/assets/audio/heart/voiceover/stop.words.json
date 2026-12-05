@@ -2,51 +2,51 @@
  {
   "text": "If",
   "startMs": 0.0,
-  "endMs": 160.0
+  "endMs": 100.0
  },
  {
   "text": "I",
-  "startMs": 160.0,
-  "endMs": 280.0
+  "startMs": 100.0,
+  "endMs": 200.0
  },
  {
   "text": "stop",
-  "startMs": 280.0,
-  "endMs": 420.0
+  "startMs": 200.0,
+  "endMs": 340.0
  },
  {
   "text": "for",
-  "startMs": 420.0,
-  "endMs": 580.0
+  "startMs": 340.0,
+  "endMs": 500.0
  },
  {
   "text": "four",
-  "startMs": 580.0,
-  "endMs": 740.0
+  "startMs": 500.0,
+  "endMs": 660.0
  },
  {
   "text": "minutes,",
-  "startMs": 740.0,
-  "endMs": 900.0
+  "startMs": 660.0,
+  "endMs": 820.0
  },
  {
   "text": "the",
-  "startMs": 1120.0,
-  "endMs": 1220.0
+  "startMs": 1040.0,
+  "endMs": 1140.0
  },
  {
   "text": "lights",
-  "startMs": 1220.0,
-  "endMs": 1380.0
+  "startMs": 1140.0,
+  "endMs": 1300.0
  },
  {
   "text": "go",
-  "startMs": 1380.0,
-  "endMs": 1520.0
+  "startMs": 1300.0,
+  "endMs": 1460.0
  },
  {
   "text": "out.",
-  "startMs": 1520.0,
-  "endMs": 1680.0
+  "startMs": 1460.0,
+  "endMs": 1600.0
  }
 ]

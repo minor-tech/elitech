@@ -2,46 +2,46 @@
  {
   "text": "In",
   "startMs": 0.0,
-  "endMs": 100.0
+  "endMs": 80.0
  },
  {
   "text": "this",
-  "startMs": 100.0,
-  "endMs": 240.0
+  "startMs": 80.0,
+  "endMs": 200.0
  },
  {
   "text": "body,",
-  "startMs": 240.0,
-  "endMs": 500.0
+  "startMs": 200.0,
+  "endMs": 420.0
  },
  {
   "text": "every",
-  "startMs": 800.0,
-  "endMs": 1040.0
+  "startMs": 640.0,
+  "endMs": 860.0
  },
  {
   "text": "organ",
-  "startMs": 1040.0,
-  "endMs": 1340.0
+  "startMs": 860.0,
+  "endMs": 1080.0
  },
  {
   "text": "takes",
-  "startMs": 1340.0,
-  "endMs": 1580.0
+  "startMs": 1080.0,
+  "endMs": 1300.0
  },
  {
   "text": "a",
-  "startMs": 1580.0,
-  "endMs": 1720.0
+  "startMs": 1300.0,
+  "endMs": 1420.0
  },
  {
   "text": "day",
-  "startMs": 1720.0,
-  "endMs": 2000.0
+  "startMs": 1420.0,
+  "endMs": 1620.0
  },
  {
   "text": "off.",
-  "startMs": 2000.0,
-  "endMs": 2300.0
+  "startMs": 1620.0,
+  "endMs": 1880.0
  }
 ]

@@ -2,11 +2,11 @@
  {
   "text": "The",
   "startMs": 0.0,
-  "endMs": 80.0
+  "endMs": 60.0
  },
  {
   "text": "stomach",
-  "startMs": 80.0,
+  "startMs": 60.0,
   "endMs": 260.0
  },
  {

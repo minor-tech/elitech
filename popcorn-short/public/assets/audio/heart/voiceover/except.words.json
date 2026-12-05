@@ -1,12 +1,12 @@
 [
  {
-  "text": "Except",
+  "text": "except",
   "startMs": 0.0,
-  "endMs": 620.0
+  "endMs": 280.0
  },
  {
   "text": "me.",
-  "startMs": 620.0,
-  "endMs": 1080.0
+  "startMs": 280.0,
+  "endMs": 600.0
  }
 ]

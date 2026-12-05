@@ -17,11 +17,11 @@
  {
   "text": "minute,",
   "startMs": 920.0,
-  "endMs": 1100.0
+  "endMs": 1080.0
  },
  {
   "text": "almost",
-  "startMs": 1240.0,
+  "startMs": 1220.0,
   "endMs": 1420.0
  },
  {
@@ -37,11 +37,11 @@
  {
   "text": "at",
   "startMs": 1900.0,
-  "endMs": 2020.0
+  "endMs": 2000.0
  },
  {
   "text": "all.",
-  "startMs": 2020.0,
-  "endMs": 2180.0
+  "startMs": 2000.0,
+  "endMs": 2160.0
  }
 ]

@@ -2,41 +2,41 @@
  {
   "text": "I've",
   "startMs": 0.0,
-  "endMs": 220.0
+  "endMs": 200.0
  },
  {
   "text": "napped",
-  "startMs": 220.0,
-  "endMs": 400.0
+  "startMs": 200.0,
+  "endMs": 380.0
  },
  {
   "text": "more",
-  "startMs": 400.0,
-  "endMs": 540.0
+  "startMs": 380.0,
+  "endMs": 500.0
  },
  {
   "text": "than",
-  "startMs": 540.0,
-  "endMs": 660.0
+  "startMs": 500.0,
+  "endMs": 620.0
  },
  {
   "text": "anyone",
-  "startMs": 660.0,
-  "endMs": 1020.0
+  "startMs": 620.0,
+  "endMs": 940.0
  },
  {
   "text": "in",
-  "startMs": 1020.0,
-  "endMs": 1180.0
+  "startMs": 940.0,
+  "endMs": 1100.0
  },
  {
   "text": "this",
-  "startMs": 1180.0,
-  "endMs": 1300.0
+  "startMs": 1100.0,
+  "endMs": 1200.0
  },
  {
   "text": "town.",
-  "startMs": 1300.0,
-  "endMs": 1520.0
+  "startMs": 1200.0,
+  "endMs": 1440.0
  }
 ]

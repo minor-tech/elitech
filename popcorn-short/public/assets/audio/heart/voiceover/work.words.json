@@ -7,11 +7,11 @@
  {
   "text": "a",
   "startMs": 160.0,
-  "endMs": 320.0
+  "endMs": 300.0
  },
  {
   "text": "third",
-  "startMs": 320.0,
+  "startMs": 300.0,
   "endMs": 420.0
  },
  {
