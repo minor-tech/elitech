@@ -66,10 +66,10 @@ const Nope: React.FC<{f: number; t: string; a: number; x: number; b: number}> = 
   const s = inOut(f, a, b);
   const xs = f >= x ? pop(f, x) : 0;
   return (
-    <Card x={540} y={260} w={620} h={170} s={s} rot={3}>
-      <Txt t={t} x={0} y={8} size={96} color={K.gold} />
+    <Card x={500} y={260} w={620} h={170} s={s} rot={3}>
+      <Txt t={t} x={-40} y={8} size={96} color={K.gold} />
       {xs > 0 && (
-        <g transform={`scale(${xs * 1.0})`} opacity={0.95}>
+        <g transform={`translate(300 -10) scale(${xs * 0.5}) rotate(-8)`}>
           <path d="M -150 -110 L 150 110 M 150 -110 L -150 110" stroke={INK} strokeWidth={60} strokeLinecap="round" />
           <path d="M -150 -110 L 150 110 M 150 -110 L -150 110" stroke={K.red} strokeWidth={38} strokeLinecap="round" />
         </g>
