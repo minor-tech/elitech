@@ -193,3 +193,26 @@ Every cue answers: what caused it, where is it, why now? No whoosh on every cut,
 **Review the actual MP4, honestly.** Contact sheet + full-size frames + playback timing; technical success is not acceptance. Note what wasn't checked.
 
 **Licensed audio.** Their bundled library (Kenney CC0 SFX, Kevin MacLeod CC-BY music) is cleared; CC-BY tracks need the credit line in the video description.
+
+## 11. The Story Loop (from the "In this town… except me" shorts, 100M+ views)
+
+Studied: @synelite1 "everyone's playing GTA 6 except me" (66 s), "everybody goes out partying except me" (61 s),
+@neyroblox23 "every time someone says your name you get $1" (86 s). Same skeleton every time:
+
+**The 4 steps (every script must label them):**
+1. **Stakes:** someone to root for + something at risk + a clock. ("The losing town has to delete GTA 6." / "In 12 years I made $3.")
+2. **The big question, inside the first ~7 words.** The opening line IS the hook: "In this town, everyone ___, except me."
+   One clear question pops into the viewer's head (why not you?). No intro, no logo, no "hey guys". Changing only the first line has taken clips from 300 to 34,000 views.
+3. **Head fake:** set up A, snap to B. ("Plan one: a name tag… $0. Plan two: free pizza… a kid named Pizza made $200.")
+   Set up the obvious answer, then pull the rug. The snap is the laugh.
+4. **Re-hook:** every time a loop closes, open a new one in the same breath. ("Then a letter came." / "Then… $1? $3? $6?")
+   Rule: no more than ~8 s without a new open question. The re-hook is what stops the skip.
+
+**Craft details seen in all three:**
+- One narrator, first person, the underdog. Short sentences, 1–2 s each. A catchphrase sound that repeats ("HUSS!") and pays off at the end.
+- Rule of three with escalation: baker → mailman → grandma (the third is the most absurd).
+- Ending mirrors the opening line, flipped ("Now everyone plays basketball… except me. I'm on the couch playing GTA 6.") → the last line loops into the first.
+- Picture: bright, clean, saturated: blue sky, primary colours, simple chunky characters, no clutter, flat soft lighting.
+  A new shot every 1.5–3 s; each line gets its own picture that shows exactly what is said.
+- Captions: ONE word at a time, big, centred mid-screen, white/yellow with black outline.
+- Numbers on screen as props (scoreboard 0–20, "$1… $3… $6…", "DELETE GTA 6? YES/NO") so the stakes can be read in a glance.
