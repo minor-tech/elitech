@@ -316,3 +316,178 @@ def person(loc, skin=(0.36, 0.2, 0.11), shirt=(0.15, 0.4, 0.9), pants=(0.12, 0.1
         tube(list(arm), 0.15, sh if True else sk, rig)
         sphere(arm[2], (0.19, 0.19, 0.19), sk, rig)
     return rig
+
+
+# ================================================================== animatable rigs
+# Every child is created in LOCAL coordinates of its parent empty, so moving/scaling/rotating
+# the empty animates the whole part. Variants (brows, mouths, arm poses) are groups toggled by
+# scaling their empty to 0.
+
+def child_empty(parent, loc, name):
+    o = empty((0, 0, 0), name)
+    o.parent = parent
+    o.location = loc
+    return o
+
+
+def face_rig(parent, center, size=1.0, mouth_at=None, iris=(0.22, 0.12, 0.05)):
+    white = mat('eyewhite', (0.95, 0.95, 0.93), 0.12)
+    irism = mat(f'iris{iris}', iris, 0.15)
+    pupil = mat('pupil', (0.01, 0.01, 0.01), 0.08)
+    hi = mat('hilite', (1, 1, 1), 0.2, emit=((1, 1, 1), 3.0))
+    dark = mat('browdark', (0.05, 0.03, 0.02), 0.5)
+    mouthm = mat('mouthin', (0.18, 0.02, 0.03), 0.4)
+    tongue = mat('tongue', (0.85, 0.3, 0.35), 0.35, sss=0.2)
+    teeth = mat('teeth', (0.97, 0.96, 0.92), 0.2)
+    s = size
+    cx, cy, cz = center
+    F = {'eyes': [], 'looks': [], 'brows': {}, 'mouths': {}}
+    for side in (-1, 1):
+        e = child_empty(parent, (cx + side * 0.34 * s, cy, cz), 'eye')
+        sphere((0, 0, 0), (0.3 * s, 0.22 * s, 0.36 * s), white, e)
+        lk = child_empty(e, (0, 0, 0), 'look')
+        sphere((0, -0.17 * s, -0.03 * s), (0.16 * s, 0.08 * s, 0.18 * s), irism, lk)
+        sphere((0, -0.23 * s, -0.03 * s), (0.085 * s, 0.04 * s, 0.1 * s), pupil, lk)
+        sphere((-0.05 * s, -0.27 * s, 0.06 * s), (0.035 * s, 0.02 * s, 0.035 * s), hi, lk, sub=0)
+        F['eyes'].append(e)
+        F['looks'].append(lk)
+    by = cz + 0.48 * s
+    for kind in ('angry', 'worried', 'none'):
+        g = child_empty(parent, (0, 0, 0), f'brow_{kind}')
+        for side in (-1, 1):
+            ex = cx + side * 0.34 * s
+            if kind == 'angry':
+                pts = [(ex + side * 0.2 * s, cy - 0.2 * s, by + 0.1 * s), (ex, cy - 0.24 * s, by), (ex - side * 0.22 * s, cy - 0.2 * s, by - 0.12 * s)]
+            elif kind == 'worried':
+                pts = [(ex + side * 0.2 * s, cy - 0.2 * s, by - 0.06 * s), (ex, cy - 0.24 * s, by + 0.02 * s), (ex - side * 0.2 * s, cy - 0.2 * s, by + 0.12 * s)]
+            else:
+                pts = [(ex + side * 0.2 * s, cy - 0.2 * s, by - 0.02 * s), (ex, cy - 0.24 * s, by + 0.06 * s), (ex - side * 0.2 * s, cy - 0.2 * s, by - 0.02 * s)]
+            tube(pts, 0.05 * s, dark, g)
+        F['brows'][kind] = g
+    mx, my, mz = mouth_at if mouth_at else (cx, cy, cz - 0.5 * s)
+    for kind in ('yell', 'o', 'grit', 'flat'):
+        g = child_empty(parent, (mx, my, mz), f'mouth_{kind}')
+        if kind == 'yell':
+            sphere((0, -0.02 * s, -0.05 * s), (0.42 * s, 0.14 * s, 0.32 * s), mouthm, g)
+            sphere((0, -0.08 * s, -0.24 * s), (0.26 * s, 0.12 * s, 0.1 * s), tongue, g)
+            box((0, -0.12 * s, 0.2 * s), (0.3 * s, 0.04 * s, 0.05 * s), teeth, bevel=0.02 * s, parent=g)
+        elif kind == 'o':
+            sphere((0, -0.02 * s, 0), (0.17 * s, 0.1 * s, 0.21 * s), mouthm, g)
+        elif kind == 'grit':
+            sphere((0, -0.02 * s, 0), (0.4 * s, 0.12 * s, 0.14 * s), mouthm, g)
+            box((0, -0.12 * s, 0), (0.36 * s, 0.04 * s, 0.09 * s), teeth, bevel=0.025 * s, parent=g)
+        else:
+            tube([(-0.2 * s, -0.12 * s, 0.02 * s), (0, -0.14 * s, -0.02 * s), (0.2 * s, -0.12 * s, 0.02 * s)], 0.035 * s, dark, g)
+        F['mouths'][kind] = g
+    return F
+
+
+def set_face(F, brows='angry', mouth='yell', look=(0, 0), talk=0.0, blink=0.0, sleepy=0.0, wide=0.0):
+    for k, g in F['brows'].items():
+        g.scale = (1, 1, 1) if k == brows else (0, 0, 0)
+    for k, g in F['mouths'].items():
+        if k == mouth:
+            open_ = 1.0 + talk * (0.9 if k in ('yell', 'o') else 0.35)
+            g.scale = (1 + talk * 0.1, 1, open_)
+        else:
+            g.scale = (0, 0, 0)
+    ez = max(0.08, (1 - blink) * (1 - 0.45 * sleepy) * (1 + 0.15 * wide))
+    for e in F['eyes']:
+        e.scale = (1 + 0.1 * wide, 1, ez)
+    for lk in F['looks']:
+        lk.location = (look[0] * 0.08, 0, look[1] * 0.08)
+
+
+def poop_rig(loc, size=1.0, rot_z=0.0, tint=0.0, name='poop', sign=None):
+    rig = empty(loc, name)
+    rig.rotation_euler = (0, 0, rot_z)
+    c = (0.13 + tint, 0.055 + tint * 0.4, 0.018)
+    body = mat(f'poopbody{tint}', c, 0.22, sss=0.12, coat=0.6, bump=('noise', 18, 0.15))
+    s = size
+    torus((0, 0, 0.42 * s), 1.0 * s, 0.48 * s, body, parent=rig)
+    sphere((0, 0, 0.5 * s), (1.0 * s, 1.0 * s, 0.5 * s), body, rig)
+    torus((0.05 * s, 0, 1.12 * s), 0.74 * s, 0.4 * s, body, parent=rig)
+    sphere((0, 0, 1.15 * s), (0.78 * s, 0.78 * s, 0.45 * s), body, rig)
+    torus((-0.04 * s, 0, 1.7 * s), 0.46 * s, 0.31 * s, body, parent=rig)
+    sphere((0.0, 0, 1.75 * s), (0.5 * s, 0.5 * s, 0.32 * s), body, rig)
+    tube([(0, 0, 1.9 * s), (0.08 * s, 0, 2.18 * s), (0.28 * s, 0, 2.3 * s)], 0.17 * s, body, rig)
+    F = face_rig(rig, (0, -1.02 * s, 1.12 * s), size=0.9 * s, mouth_at=(0, -1.42 * s, 0.5 * s))
+    if sign:
+        g = child_empty(rig, (1.1 * s, -0.6 * s, 1.9 * s), 'sign')
+        box((0, 0, 0), (0.75 * s, 0.06 * s, 0.38 * s), mat('signbg', (0.85, 0.93, 1.0), 0.4), bevel=0.15 * s, parent=g)
+        bpy.ops.object.text_add(location=(0, 0, 0))
+        t = bpy.context.object
+        t.data.body = sign
+        t.data.align_x = 'CENTER'
+        t.data.align_y = 'CENTER'
+        t.data.extrude = 0.03
+        t.data.size = 0.45 * s
+        t.rotation_euler = (math.radians(90), 0, 0)
+        t.data.materials.append(mat('signtext', (0.15, 0.35, 0.75), 0.4))
+        t.parent = g
+        t.location = (0, -0.08 * s, 0)
+    return rig, F
+
+
+def person_rig(loc, skin=(0.36, 0.2, 0.11), shirt=(0.15, 0.4, 0.9), pants=(0.12, 0.14, 0.22), seated=True, wide=1.0,
+               hat=None, poses=('lap',), name='person', height=1.0):
+    rig = empty(loc, name)
+    sk = mat(f'skin{skin}', skin, 0.45, sss=0.3)
+    sh = mat(f'shirt{shirt}', shirt, 0.6, bump=('noise', 30, 0.08))
+    pa = mat(f'pants{pants}', pants, 0.7)
+    shoe = mat('shoe', (0.05, 0.05, 0.06), 0.35)
+    tz = 1.15 if seated else 1.95
+    h = height
+    torso = child_empty(rig, (0, 0, tz), 'torso')
+    sphere((0, 0, 0), (0.62 * wide, 0.45 * wide, 0.75 * h), sh, torso)
+    head = child_empty(torso, (0, 0, 0.75 * h + 0.78), 'head')
+    sphere((0, 0, 0), (0.72, 0.68, 0.74), sk, head)
+    sphere((-0.72, 0, 0), (0.12, 0.08, 0.16), sk, head)
+    sphere((0.72, 0, 0), (0.12, 0.08, 0.16), sk, head)
+    F = face_rig(head, (0, -0.6, 0.05), size=0.62, mouth_at=(0, -0.62, -0.33))
+    if hat == 'hair':
+        sphere((0, 0.08, 0.32), (0.74, 0.7, 0.48), mat('hair', (0.03, 0.025, 0.02), 0.8, bump=('noise', 60, 0.6)), head)
+    elif hat == 'wrap':
+        wrap = mat('wrap', (0.85, 0.3, 0.08), 0.6, bump=('noise', 20, 0.2))
+        sphere((0, 0.05, 0.45), (0.8, 0.76, 0.6), wrap, head)
+        sphere((0.25, 0.05, 1.0), (0.42, 0.36, 0.3), wrap, head)
+        torus((0, 0.02, 0.25), 0.72, 0.09, mat('wrapband', (0.1, 0.5, 0.45), 0.5), parent=head)
+        for x in (-0.74, 0.74):
+            sphere((x, -0.05, -0.25), (0.08, 0.08, 0.08), mat('gold', (1.0, 0.75, 0.2), 0.2, spec=1.0), head)
+    elif hat == 'cap':
+        cap = mat('cap', (0.75, 0.05, 0.05), 0.5)
+        sphere((0, 0.05, 0.35), (0.76, 0.72, 0.5), cap, head)
+        box((0, 0.75, 0.25), (0.42, 0.35, 0.04), cap, bevel=0.03, parent=head)
+    if seated:
+        for x in (-0.28, 0.28):
+            tube([(x * wide, 0, tz - 0.55), (x * wide, -0.75, tz - 0.6), (x * wide, -0.85, tz - 1.4)], 0.2, pa, rig)
+            sphere((x * wide, -1.0, tz - 1.55), (0.2, 0.32, 0.14), shoe, rig)
+    else:
+        for x in (-0.25, 0.25):
+            tube([(x, 0, tz - 0.6), (x, 0, tz - 1.2), (x, 0, tz - 1.85)], 0.2, pa, rig)
+            sphere((x, -0.12, tz - 1.95), (0.2, 0.32, 0.14), shoe, rig)
+    sx = 0.6 * wide
+    # arm poses in TORSO space (z relative to torso centre)
+    P = {
+        'lap': [((-sx, 0, 0.4), (-sx - 0.2, -0.3, -0.1), (-0.35, -0.6, -0.45)), ((sx, 0, 0.4), (sx + 0.2, -0.3, -0.1), (0.35, -0.6, -0.45))],
+        'belly': [((-sx, 0, 0.4), (-sx - 0.25, -0.35, 0), (-0.2, -0.55, -0.15)), ((sx, 0, 0.4), (sx + 0.25, -0.35, 0), (0.2, -0.55, -0.05))],
+        'beg': [((-sx, 0, 0.4), (-sx - 0.2, -0.6, 0.3), (-0.12, -0.8, 0.75)), ((sx, 0, 0.4), (sx + 0.2, -0.6, 0.3), (0.12, -0.8, 0.75))],
+        'cross': [((-sx, 0, 0.4), (-sx - 0.1, -0.5, 0.05), (0.3, -0.55, 0.2)), ((sx, 0, 0.4), (sx + 0.1, -0.5, 0), (-0.3, -0.6, 0.1))],
+        'nose': [((-sx, 0, 0.4), (-sx - 0.1, -0.5, 0.05), (0.3, -0.55, 0.2)), ((sx, 0, 0.4), (sx + 0.15, -0.7, 0.8), (0.05, -0.75, 1.45))],
+        'rail': [((-sx, 0, 0.4), (-sx - 0.3, -0.1, -0.2), (-sx - 0.2, -0.2, -0.6)), ((sx, 0, 0.4), (sx + 0.3, 0, 1.4), (sx + 0.15, 0, 2.3))],
+        'point': [((-sx, 0, 0.4), (-sx - 0.7, -0.6, 0.5), (-sx - 1.5, -0.8, 0.6)), ((sx, 0, 0.4), (sx + 0.3, 0, 1.4), (sx + 0.15, 0, 2.3))],
+        'slap': [((-sx, 0, 0.4), (-sx - 0.4, -0.2, 1.2), (-sx - 0.3, -0.1, 2.2)), ((sx, 0, 0.4), (sx + 0.3, 0, 1.4), (sx + 0.15, 0, 2.3))],
+    }
+    arms = {}
+    for p in poses:
+        g = child_empty(torso, (0, 0, 0), f'arms_{p}')
+        for arm in P[p]:
+            tube(list(arm), 0.15, sh, g)
+            sphere(arm[2], (0.19, 0.19, 0.19), sk, g)
+        arms[p] = g
+    return {'rig': rig, 'torso': torso, 'head': head, 'F': F, 'arms': arms}
+
+
+def set_pose(R, pose):
+    for k, g in R['arms'].items():
+        g.scale = (1, 1, 1) if k == pose else (0, 0, 0)

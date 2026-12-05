@@ -25,3 +25,7 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Blender render frames (regenerate with blender/anim_*.py); the final MP4 is committed instead
+popcorn-short/public/assets/matatu3d/
+popcorn-short/blender/__pycache__/

@@ -37,7 +37,7 @@ const WORDS: W[] = dialogue.flatMap((l) => {
   if (carry) out.push({...carry, end: raw[raw.length - 1].end, stress: false});
   return out;
 });
-const Captions: React.FC = () => {
+export const Captions: React.FC = () => {
   const f = useCurrentFrame();
   const w = WORDS.find((x) => f >= x.start && f < x.end);
   if (!w || f >= B.end) return null;
@@ -93,6 +93,14 @@ export const MatatuShort: React.FC = () => (
         <MatatuScene />
       </svg>
     </AbsoluteFill>
+    <MatatuSound />
+    <Captions />
+  </AbsoluteFill>
+);
+
+/** All of the matatu short's sound: music, road, voices, effects, whips (shared by the 2D and 3D versions). */
+export const MatatuSound: React.FC = () => (
+  <>
     <Sequence name="matatu music" durationInFrames={B.cabin5} layout="none">
       <Html5Audio src={staticFile(a('music_matatu'))} volume={(fr) => (fr >= B.musicUp && fr < B.body4 ? 0.3 : 0.2) * cabinVol(fr)} />
     </Sequence>
@@ -117,6 +125,5 @@ export const MatatuShort: React.FC = () => (
         <Html5Audio src={staticFile(a('swish'))} volume={0.35} />
       </Sequence>
     ))}
-    <Captions />
-  </AbsoluteFill>
+  </>
 );

@@ -81,12 +81,12 @@ export const shotAt = (f: number): Shot => {
   return s;
 };
 export const CUTS = SHOTS.map(([at]) => at).filter((a) => a > 0);
-const HOLDS: [number, number][] = [
+export const HOLDS: [number, number][] = [
   [B.hit1, 3],
   [B.land, 3],
   [B.burst, 3],
 ];
-const held = (f: number) => {
+export const held = (f: number) => {
   for (const [at, n] of HOLDS) if (f >= at && f < at + n) return at;
   return f;
 };
@@ -498,13 +498,13 @@ const Body: React.FC<{f: number}> = ({f}) => {
 };
 
 // ======================================================================= overlays
-const Big: React.FC<{text: string; x: number; y: number; size: number; color: string; s: number; stroke?: number; rot?: number}> = ({text, x, y, size, color, s, stroke = 16, rot = 0}) =>
+export const Big: React.FC<{text: string; x: number; y: number; size: number; color: string; s: number; stroke?: number; rot?: number}> = ({text, x, y, size, color, s, stroke = 16, rot = 0}) =>
   s <= 0 ? null : (
     <text x={x} y={y} transform={`translate(${x} ${y}) scale(${s}) rotate(${rot}) skewX(-6) translate(${-x} ${-y})`} textAnchor="middle" dominantBaseline="middle" fontFamily={CAPTION_FONT} fontSize={size} fill={color} stroke={INK} strokeWidth={stroke} paintOrder="stroke">
       {text}
     </text>
   );
-const Bubble: React.FC<{text: string; f: number; from: number; to: number; x: number; y: number}> = ({text, f, from, to, x, y}) => {
+export const Bubble: React.FC<{text: string; f: number; from: number; to: number; x: number; y: number}> = ({text, f, from, to, x, y}) => {
   if (f < from || f > to) return null;
   const s = Math.min(sp(f, from, {mass: 1, damping: 9}), interpolate(f, [to - 6, to], [1, 0], clamp));
   return (
@@ -516,7 +516,7 @@ const Bubble: React.FC<{text: string; f: number; from: number; to: number; x: nu
     </g>
   );
 };
-const Fact: React.FC<{text: string; f: number; from: number; to: number}> = ({text, f, from, to}) => {
+export const Fact: React.FC<{text: string; f: number; from: number; to: number}> = ({text, f, from, to}) => {
   if (f < from || f > to) return null;
   const s = Math.min(sp(f, from), interpolate(f, [to - 8, to], [1, 0], clamp));
   return (
