@@ -58,6 +58,7 @@ CHARACTERS = {
     "poop": {"fixed_pitch": 1.4, "exag": 0.95, "cfg": 0.3},  # rowdy mob leader
     "tiny": {"fixed_pitch": 1.6, "exag": 0.7, "cfg": 0.3},  # sneaky little one
     "anus": {"fixed_pitch": 1.25, "exag": 0.9, "cfg": 0.3},  # stressed bouncer-door
+    "heart": {"fixed_pitch": 1.12, "exag": 0.65, "cfg": 0.35},  # warm underdog narrator, deadpan-funny
 }
 # ---- Acting per line (from the script's directions) ----------------------------
 # exaggeration: 0.25 flat ... 0.5 default ... 1.0+ over the top

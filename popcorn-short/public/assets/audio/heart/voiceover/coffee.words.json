@@ -1,0 +1,42 @@
+[
+ {
+  "text": "Everyone",
+  "startMs": 0.0,
+  "endMs": 280.0
+ },
+ {
+  "text": "thinks",
+  "startMs": 280.0,
+  "endMs": 500.0
+ },
+ {
+  "text": "I've",
+  "startMs": 500.0,
+  "endMs": 740.0
+ },
+ {
+  "text": "got",
+  "startMs": 740.0,
+  "endMs": 820.0
+ },
+ {
+  "text": "a",
+  "startMs": 820.0,
+  "endMs": 920.0
+ },
+ {
+  "text": "secret.",
+  "startMs": 920.0,
+  "endMs": 1160.0
+ },
+ {
+  "text": "Coffee?",
+  "startMs": 1520.0,
+  "endMs": 1800.0
+ },
+ {
+  "text": "Nope?",
+  "startMs": 2080.0,
+  "endMs": 2180.0
+ }
+]

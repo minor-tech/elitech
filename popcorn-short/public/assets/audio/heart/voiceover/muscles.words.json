@@ -1,0 +1,32 @@
+[
+ {
+  "text": "Your",
+  "startMs": 0.0,
+  "endMs": 80.0
+ },
+ {
+  "text": "muscles",
+  "startMs": 80.0,
+  "endMs": 320.0
+ },
+ {
+  "text": "go",
+  "startMs": 320.0,
+  "endMs": 560.0
+ },
+ {
+  "text": "limp",
+  "startMs": 560.0,
+  "endMs": 800.0
+ },
+ {
+  "text": "every",
+  "startMs": 800.0,
+  "endMs": 1080.0
+ },
+ {
+  "text": "night.",
+  "startMs": 1080.0,
+  "endMs": 1340.0
+ }
+]

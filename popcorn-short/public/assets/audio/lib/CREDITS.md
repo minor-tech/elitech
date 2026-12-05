@@ -33,3 +33,4 @@ Library copy: original MP3 unchanged. In a finished video, disclose actual edits
 - **alert.mp3** ← `kenney-jingles-jingles-hit03` — Jingles Hit03 by Kenney — CC0-1.0 (no attribution required)
 - **success.mp3** ← `kenney-jingles-jingles-pizzi07` — Jingles Pizzi07 by Kenney — CC0-1.0 (no attribution required)
 - **boing.mp3** ← `bf-cartoon-bounce-bounceyofrankie` — BounceYoFrankie by Blender Foundation — CC-BY-3.0 — attribution: BounceYoFrankie / Yo Frankie! — (c) copyright Blender Foundation | apricot.blender.org. CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Original project license: https://apricot.blender.org/about-apricot/. Source mirror: https://opengameart.org/content/funny-comic-cartoon-bounce-sound. Original audio unchanged.
+- **heart_lub.mp3 / heart_dub.mp3** ← synthesized in-project (pitch-swept sine thumps, numpy). No third-party source.

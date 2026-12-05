@@ -1,0 +1,52 @@
+[
+ {
+  "text": "If",
+  "startMs": 0.0,
+  "endMs": 100.0
+ },
+ {
+  "text": "I",
+  "startMs": 100.0,
+  "endMs": 200.0
+ },
+ {
+  "text": "stop",
+  "startMs": 200.0,
+  "endMs": 380.0
+ },
+ {
+  "text": "for",
+  "startMs": 380.0,
+  "endMs": 560.0
+ },
+ {
+  "text": "4",
+  "startMs": 560.0,
+  "endMs": 700.0
+ },
+ {
+  "text": "minutes,",
+  "startMs": 700.0,
+  "endMs": 960.0
+ },
+ {
+  "text": "the",
+  "startMs": 1200.0,
+  "endMs": 1240.0
+ },
+ {
+  "text": "lights",
+  "startMs": 1240.0,
+  "endMs": 1380.0
+ },
+ {
+  "text": "go",
+  "startMs": 1380.0,
+  "endMs": 1580.0
+ },
+ {
+  "text": "out.",
+  "startMs": 1580.0,
+  "endMs": 1760.0
+ }
+]

@@ -9,6 +9,7 @@ import {QUIET_FRAMES, QuietShort, QuietThumb} from './quiet/QuietShort';
 import {LEMON_FRAMES, LemonShort, LemonThumb} from './lemon/LemonShort';
 import {MATATU_FRAMES, MatatuShort} from './matatu/MatatuShort';
 import {MATATU3D_FRAMES, Matatu3D} from './matatu3d/Matatu3D';
+import {HEART_FRAMES, HeartShort} from './heart/HeartShort';
 import {SODA_FRAMES, SodaShort} from './soda/SodaShort';
 import {FPS, HEIGHT, TOTAL_FRAMES, WIDTH} from './theme';
 
@@ -28,6 +29,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="QuietShort" component={QuietShort} durationInFrames={QUIET_FRAMES} fps={FPS} width={WIDTH} height={HEIGHT} />
     <Composition id="LemonShort" component={LemonShort} durationInFrames={LEMON_FRAMES} fps={FPS} width={WIDTH} height={HEIGHT} />
     <Composition id="MatatuShort" component={MatatuShort} durationInFrames={MATATU_FRAMES} fps={FPS} width={WIDTH} height={HEIGHT} />
+    <Composition id="HeartShort" component={HeartShort} durationInFrames={HEART_FRAMES} fps={FPS} width={WIDTH} height={HEIGHT} />
     <Composition id="Matatu3D" component={Matatu3D} durationInFrames={MATATU3D_FRAMES} fps={FPS} width={WIDTH} height={HEIGHT} />
     <Still id="LemonThumb" component={LemonThumb} width={WIDTH} height={HEIGHT} />
     <Still id="QuietThumb" component={QuietThumb} width={WIDTH} height={HEIGHT} />

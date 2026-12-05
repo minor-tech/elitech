@@ -1,0 +1,62 @@
+[
+ {
+  "text": "Then",
+  "startMs": 0.0,
+  "endMs": 120.0
+ },
+ {
+  "text": "he",
+  "startMs": 120.0,
+  "endMs": 240.0
+ },
+ {
+  "text": "did",
+  "startMs": 240.0,
+  "endMs": 360.0
+ },
+ {
+  "text": "the",
+  "startMs": 360.0,
+  "endMs": 500.0
+ },
+ {
+  "text": "one",
+  "startMs": 500.0,
+  "endMs": 680.0
+ },
+ {
+  "text": "thing",
+  "startMs": 680.0,
+  "endMs": 920.0
+ },
+ {
+  "text": "nobody",
+  "startMs": 920.0,
+  "endMs": 1320.0
+ },
+ {
+  "text": "in",
+  "startMs": 1320.0,
+  "endMs": 1580.0
+ },
+ {
+  "text": "this",
+  "startMs": 1580.0,
+  "endMs": 1680.0
+ },
+ {
+  "text": "town",
+  "startMs": 1680.0,
+  "endMs": 1860.0
+ },
+ {
+  "text": "ever",
+  "startMs": 1860.0,
+  "endMs": 2080.0
+ },
+ {
+  "text": "tries.",
+  "startMs": 2080.0,
+  "endMs": 2320.0
+ }
+]

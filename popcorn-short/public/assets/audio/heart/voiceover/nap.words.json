@@ -1,0 +1,27 @@
+[
+ {
+  "text": "I",
+  "startMs": 0.0,
+  "endMs": 100.0
+ },
+ {
+  "text": "nap",
+  "startMs": 100.0,
+  "endMs": 260.0
+ },
+ {
+  "text": "between",
+  "startMs": 260.0,
+  "endMs": 780.0
+ },
+ {
+  "text": "every",
+  "startMs": 780.0,
+  "endMs": 1280.0
+ },
+ {
+  "text": "beat.",
+  "startMs": 1280.0,
+  "endMs": 1720.0
+ }
+]

@@ -1,0 +1,17 @@
+[
+ {
+  "text": "A",
+  "startMs": 0.0,
+  "endMs": 80.0
+ },
+ {
+  "text": "battery?",
+  "startMs": 80.0,
+  "endMs": 340.0
+ },
+ {
+  "text": "Nope.",
+  "startMs": 720.0,
+  "endMs": 1020.0
+ }
+]

@@ -1,0 +1,47 @@
+[
+ {
+  "text": "150",
+  "startMs": 0.0,
+  "endMs": 260.0
+ },
+ {
+  "text": "beats",
+  "startMs": 260.0,
+  "endMs": 720.0
+ },
+ {
+  "text": "a",
+  "startMs": 720.0,
+  "endMs": 860.0
+ },
+ {
+  "text": "minute,",
+  "startMs": 860.0,
+  "endMs": 1080.0
+ },
+ {
+  "text": "almost",
+  "startMs": 1340.0,
+  "endMs": 1520.0
+ },
+ {
+  "text": "no",
+  "startMs": 1520.0,
+  "endMs": 1780.0
+ },
+ {
+  "text": "nap",
+  "startMs": 1780.0,
+  "endMs": 1980.0
+ },
+ {
+  "text": "at",
+  "startMs": 1980.0,
+  "endMs": 2120.0
+ },
+ {
+  "text": "all.",
+  "startMs": 2120.0,
+  "endMs": 2240.0
+ }
+]

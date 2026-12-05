@@ -1,0 +1,47 @@
+[
+ {
+  "text": "In",
+  "startMs": 0.0,
+  "endMs": 80.0
+ },
+ {
+  "text": "this",
+  "startMs": 80.0,
+  "endMs": 200.0
+ },
+ {
+  "text": "body,",
+  "startMs": 200.0,
+  "endMs": 420.0
+ },
+ {
+  "text": "every",
+  "startMs": 800.0,
+  "endMs": 880.0
+ },
+ {
+  "text": "organ",
+  "startMs": 880.0,
+  "endMs": 1140.0
+ },
+ {
+  "text": "takes",
+  "startMs": 1140.0,
+  "endMs": 1380.0
+ },
+ {
+  "text": "a",
+  "startMs": 1380.0,
+  "endMs": 1460.0
+ },
+ {
+  "text": "day",
+  "startMs": 1460.0,
+  "endMs": 1580.0
+ },
+ {
+  "text": "off.",
+  "startMs": 1580.0,
+  "endMs": 1780.0
+ }
+]

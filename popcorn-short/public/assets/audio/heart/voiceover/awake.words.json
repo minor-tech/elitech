@@ -1,0 +1,47 @@
+[
+ {
+  "text": "Now",
+  "startMs": 0.0,
+  "endMs": 120.0
+ },
+ {
+  "text": "everyone",
+  "startMs": 120.0,
+  "endMs": 340.0
+ },
+ {
+  "text": "in",
+  "startMs": 340.0,
+  "endMs": 520.0
+ },
+ {
+  "text": "this",
+  "startMs": 520.0,
+  "endMs": 620.0
+ },
+ {
+  "text": "body",
+  "startMs": 620.0,
+  "endMs": 800.0
+ },
+ {
+  "text": "is",
+  "startMs": 800.0,
+  "endMs": 1000.0
+ },
+ {
+  "text": "awake",
+  "startMs": 1000.0,
+  "endMs": 1160.0
+ },
+ {
+  "text": "all",
+  "startMs": 1160.0,
+  "endMs": 1420.0
+ },
+ {
+  "text": "night.",
+  "startMs": 1420.0,
+  "endMs": 1640.0
+ }
+]

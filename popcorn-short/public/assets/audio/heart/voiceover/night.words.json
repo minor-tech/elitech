@@ -1,0 +1,42 @@
+[
+ {
+  "text": "But",
+  "startMs": 0.0,
+  "endMs": 80.0
+ },
+ {
+  "text": "then",
+  "startMs": 80.0,
+  "endMs": 220.0
+ },
+ {
+  "text": "one",
+  "startMs": 220.0,
+  "endMs": 400.0
+ },
+ {
+  "text": "night,",
+  "startMs": 400.0,
+  "endMs": 660.0
+ },
+ {
+  "text": "my",
+  "startMs": 940.0,
+  "endMs": 1020.0
+ },
+ {
+  "text": "naps",
+  "startMs": 1020.0,
+  "endMs": 1300.0
+ },
+ {
+  "text": "started",
+  "startMs": 1300.0,
+  "endMs": 1660.0
+ },
+ {
+  "text": "shrinking.",
+  "startMs": 1660.0,
+  "endMs": 1920.0
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "text": "Me,",
+  "startMs": 0.0,
+  "endMs": 200.0
+ },
+ {
+  "text": "100",
+  "startMs": 500.0,
+  "endMs": 900.0
+ },
+ {
+  "text": ",000",
+  "startMs": 900.0,
+  "endMs": 1300.0
+ },
+ {
+  "text": "beats",
+  "startMs": 1300.0,
+  "endMs": 1500.0
+ },
+ {
+  "text": "a",
+  "startMs": 1500.0,
+  "endMs": 1700.0
+ },
+ {
+  "text": "day.",
+  "startMs": 1700.0,
+  "endMs": 1880.0
+ }
+]
