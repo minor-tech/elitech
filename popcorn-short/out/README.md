@@ -12,3 +12,4 @@ Kept on purpose; everything else (drafts, raw renders, old versions, QA stills) 
 
 Lessons that produced these: `../SCRIPT-PLAYBOOK.md` (section 10). Rejected: the 2D matatu ("worst"), the lemon short ("looked bad").
 Old files are still in git history if ever needed.
+| `HeartNeverTired.mp4` | 3D Body Town short (52 s): "In this town… except me" story loop, number graphics, heartbeat synced to BPM |

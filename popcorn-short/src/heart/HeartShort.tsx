@@ -148,7 +148,7 @@ const Overlays: React.FC = () => {
   const [ni0] = shotRange('night');
   const [nc0] = shotRange('nightclose');
   const [, fr1] = shotRange('frantic');
-  const [k0, k1] = shotRange('king');
+  const [k0] = shotRange('king');
   const lastBeat = [...BEATS].reverse().find((b) => b <= f) ?? 0;
   const thump = Math.max(0, 1 - (f - lastBeat) / 6);
   // counter: 0 -> 100,000 over the line
@@ -192,9 +192,8 @@ const Overlays: React.FC = () => {
       {shot === 'fake' && <Nope f={f} t="COFFEE?" a={fa0 + 2} x={B.cupout} b={fa1} />}
       {shot === 'fake2' && <Nope f={f} t="BATTERY?" a={fb0 + 2} x={B.batout} b={fb1} />}
       {f >= word('nap', 'between', 0.3) - 4 && f < n1 && <NapBar f={f} a={word('nap', 'between', 0.3) - 4} b={n1} />}
-      {f >= ni0 + 8 && f < fr1 && <Gauge f={f} a={ni0 + 8} b={fr1} y={nc0 <= f ? 600 : 330} />}
+      {f >= ni0 + 8 && f < fr1 && (nc0 <= f ? <g transform="translate(820 560) scale(0.55) translate(-540 -330)"><Gauge f={f} a={ni0 + 8} b={fr1} /></g> : <Gauge f={f} a={ni0 + 8} b={fr1} />)}
       {f >= nc0 && f < fr1 && <NapBar f={f} a={nc0} b={fr1} y={250} />}
-      {shot === 'king' && f >= B.grow + 6 && <NapBar f={f} a={B.grow + 6} b={k1} y={250} />}
       {shot === 'king' && f >= k0 && f < B.grow + 6 && <Txt t="SLEEP" x={540} y={300} size={150} color={K.blue} s={pop(f, k0 + 4)} rot={-4} />}
       {f >= endCard && (
         <g>
