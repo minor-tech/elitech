@@ -279,6 +279,11 @@ const CUES: {file: string; at: number; vol: number}[] = [
   {file: a('success'), at: B.grow + 4, vol: 0.5},
   {file: a('alert'), at: F0('awake') - 10, vol: 0.5}, // party
   {file: a('boing'), at: endCard, vol: 0.4},
+  // the "huss huss" signature (as in the In-this-town refs): after the hook, back to work, the night climax, the outro
+  {file: 'assets/audio/heart/huss_hook.mp3', at: 96, vol: 0.9},
+  {file: 'assets/audio/heart/huss_short.mp3', at: 462, vol: 0.9},
+  {file: 'assets/audio/heart/huss_night.mp3', at: 1060, vol: 0.9},
+  {file: 'assets/audio/heart/huss_outro.mp3', at: 1493, vol: 0.9},
 ];
 const musicVol = (fr: number) => {
   if (fr >= B.lightsout && fr < B.lightsout + 20) return 0;

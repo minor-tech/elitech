@@ -216,3 +216,11 @@ Studied: @synelite1 "everyone's playing GTA 6 except me" (66 s), "everybody goes
   A new shot every 1.5–3 s; each line gets its own picture that shows exactly what is said.
 - Captions: ONE word at a time, big, centred mid-screen, white/yellow with black outline.
 - Numbers on screen as props (scoreboard 0–20, "$1… $3… $6…", "DELETE GTA 6? YES/NO") so the stakes can be read in a glance.
+
+### 11.x The "huss huss" signature sound (learned from the In-this-town refs)
+The narrator's own rhythmic effort sound — "huss, huss, huss, huss, huss" (~5–6 hits in ~1.2–1.8 s). It is a *brand sting*, not an SFX. Use it in the narrator's voice (never rip the creator's audio) in the silent gaps, 3–5 times per video:
+1. right after the hook line ("…except me." → huss huss),
+2. when the hero goes back to work / training,
+3. during the climax action (effort peaks),
+4. as the outro after the mirrored last line.
+Never over a spoken line; keep it at voice level; trim to fit the gap with a short fade.
