@@ -1,12 +1,12 @@
-"""Re-voice a narrator to match measured reference prosody (pitch level, swing, pace, rising/falling tones).
+"""Re-voice a narrator so every line sounds like ONE consistent voice with the reference prosody.
 
-For every line: generate several Chatterbox takes (text variants push the intonation: "!" for an excited hook,
-"?" for a real question, "," / "..." for a list item that should lift), post-process each take the usual way,
-then lift pitch + widen swing + speed up with Praat PSOLA (formants kept, so no chipmunk), transcribe it, measure
-the pitch movement on the words that matter, and keep the take that says every word right AND moves the right way.
+Consistency rules (learned the hard way): one voice prompt for every line (public/assets/audio/voice_refs/<character>.wav,
+an anchor clip already at the target pitch), identical generation settings, identical tempo, no per-line pitch tricks.
+A take is only kept if it says every word, fits its slot in the existing animation, sits within MAX_DRIFT semitones
+of the narrator's median pitch, and moves the right way (rise/fall) on the words that matter.
 
-Usage: python scripts/shape_prosody.py src/audio/heartDialogue.ts [--only id ...] [--takes 4] [--max-takes 7]
-Writes voiceover/<id>.mp3 + <id>.words.json (all takes kept in voiceover/takes/<id>_tone<N>.mp3).
+Usage: python scripts/shape_prosody.py src/audio/heartDialogue.ts [--only id ...] [--takes 4] [--max-takes 8]
+Writes voiceover/<id>.mp3 + <id>.words.json (all takes kept in voiceover/takes/<id>_one<N>.mp3).
 """
 import argparse, json, math, pathlib, subprocess, sys, tempfile
 from difflib import SequenceMatcher
@@ -17,15 +17,16 @@ from parselmouth.praat import call
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import make_voices_chatterbox as mv  # noqa: E402
 
-LIFT = 1.30    # narrator median 165 Hz -> ~215 Hz (reference narrators: 215-245 Hz)
-SWING = 1.3    # wider pitch excursions (reference p10-p90: 15-26 semitones)
-TEMPO = 1.06   # a touch faster (reference ~4.3-4.8 words/s, almost no dead air)
+TARGET_HZ = 219   # anchor voice median (reference narrators: 215-245 Hz)
+MAX_DRIFT = 2.0   # semitones a line's median may sit from TARGET_HZ
+TEMPO = 1.15      # same speed-up for every line (reference ~4.3-4.8 words/s)
+GEN = dict(exaggeration=0.75, cfg_weight=0.35, temperature=0.8)  # same for every line
 
 # Which way the tone must move on which word: + rise ("more is coming", question, excited hook), - fall (statement,
 # punchline, resolution). Patterns measured on the In-this-town references: hook rises high, list items rise and the
 # last one falls, questions rise, the guess rises then "Nope" falls, the final mirrored line falls (calm).
 SHAPE = {
-    'open': [('off', 0, -1)],
+    'open': [('day', 0, -1)],
     'except': [('me', 0, +1)],
     'stomach': [('meals', 0, +1)],
     'muscles': [('night', 0, +1)],
@@ -48,34 +49,29 @@ SHAPE = {
     'exceptme': [('me', 0, -1)],
 }
 # TTS text variants (same words; punctuation only) tried in turn.
-VARIANTS = {
-    'except': ['Except me!', 'Except... me!'],
-    'stomach': ['The stomach naps between meals,', 'The stomach naps between meals...'],
-    'muscles': ['Your muscles go limp every night,', 'Your muscles go limp every night...'],
+VARIANTS = {  # only where punctuation carries the intended tone; everything else is read exactly as written
+    'except': ['Except me!'],
+    'stomach': ['The stomach naps between meals,'],
+    'muscles': ['Your muscles go limp every night,'],
     'how': ['So how am I not tired?', 'So... how am I not tired?!'],
-    'coffee': ["Everyone thinks I've got a secret. Coffee? Nope.", "Everyone thinks I've got a secret. Coffee?! Nope."],
-    'battery': ['A battery? Nope.', 'A battery?! Nope.'],
-    'thing': ['Then he did the one thing nobody in this town ever tries...', 'Then he did the one thing nobody in this town ever tries?'],
-    'exceptme': ['Except me.', 'Except... me.'],
-    'nap': ['I nap, between, every, beat.', 'I nap... between... every... beat.'],
 }
 norm = lambda s: ''.join(c for c in s.lower() if c.isalpha())
 
 
-def psola(wav_in, wav_out):
+def psola_tempo(wav_in, wav_out):
+    """Same speed-up for every line, pitch and formants untouched (Praat overlap-add)."""
     snd = parselmouth.Sound(str(wav_in))
     man = call(snd, 'To Manipulation', 0.01, 75, 600)
-    pt = call(man, 'Extract pitch tier')
-    pts = [(call(pt, 'Get time from index', i), call(pt, 'Get value at index', i)) for i in range(1, call(pt, 'Get number of points') + 1)]
-    med = sorted(f for _, f in pts)[len(pts) // 2]
-    new = call('Create PitchTier', 'new', snd.xmin, snd.xmax)
-    for t, f in pts:
-        call(new, 'Add point', t, med * LIFT * 2 ** (SWING * math.log2(f / med)))
-    call([new, man], 'Replace pitch tier')
     dur = call('Create DurationTier', 'd', snd.xmin, snd.xmax)
     call(dur, 'Add point', snd.xmin, 1 / TEMPO)
     call([dur, man], 'Replace duration tier')
     call(man, 'Get resynthesis (overlap-add)').save(str(wav_out), 'WAV')
+
+
+def median_hz(wav):
+    f = parselmouth.Sound(str(wav)).to_pitch(time_step=0.01, pitch_floor=75, pitch_ceiling=600).selected_array['frequency']
+    f = f[f > 0]
+    return float(np.median(f)) if len(f) else 0.0
 
 
 def tone_score(wav, words, spec):
@@ -106,7 +102,7 @@ def main():
     ap.add_argument('dialogue')
     ap.add_argument('--only', nargs='*')
     ap.add_argument('--takes', type=int, default=4)
-    ap.add_argument('--max-takes', type=int, default=7)
+    ap.add_argument('--max-takes', type=int, default=8)
     ap.add_argument('--device', default='cpu')
     args = ap.parse_args()
     import torch, torchaudio as ta, librosa
@@ -117,34 +113,40 @@ def main():
     whisper = WhisperModel('small', device='cpu', compute_type='int8')
     tmp = pathlib.Path(tempfile.mkdtemp())
     for l in lines:
-        c = mv.CHARACTERS[l['character']]
         ref = mv.REFS / f"{l['character']}.wav"
+        if not ref.exists():
+            sys.exit(f'missing voice anchor {ref}: every line must share one voice prompt')
         want = mv.norm_words(l['text'])
         texts = VARIANTS.get(l['id'], [l['text']])
+        need = len(SHAPE[l['id']])
         best, take = None, 0
-        while take < args.takes or (take < args.max_takes and (best is None or best[0] < len(SHAPE[l['id']]) + 0.5)):
+        while take < args.takes or (take < args.max_takes and (best is None or best[0] < need + 0.5)):
             take += 1
-            torch.manual_seed(500 + take * 997 + sum(map(ord, l['id'])))
+            torch.manual_seed(900 + take * 997 + sum(map(ord, l['id'])))
             text = texts[(take - 1) % len(texts)]
-            wav = model.generate(text, audio_prompt_path=str(ref) if ref.exists() else None,
-                                 exaggeration=min(1.0, c['exag'] + 0.15), cfg_weight=c['cfg'], temperature=mv.TEMPERATURE)
-            y, _ = librosa.effects.trim(wav.squeeze(0).cpu().numpy(), top_db=45)
+            wav = model.generate(text, audio_prompt_path=str(ref), **GEN)
+            y, _ = librosa.effects.trim(wav.squeeze(0).cpu().numpy(), top_db=40)
             raw = tmp / f"{l['id']}_{take}.wav"
             ta.save(str(raw), torch.from_numpy(y).unsqueeze(0), model.sr)
-            base = tmp / f"{l['id']}_{take}_base.mp3"
-            mv.post(raw, base, model.sr, c['fixed_pitch'], 1.0)
-            b_wav, s_wav = tmp / f"{l['id']}_{take}_b.wav", tmp / f"{l['id']}_{take}_s.wav"
-            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(base), '-ac', '1', '-ar', '44100', str(b_wav)], check=True)
-            psola(b_wav, s_wav)
-            mp3 = l['file'].parent / 'takes' / f"{l['id']}_tone{take}.mp3"
+            r44 = tmp / f"{l['id']}_{take}_44.wav"
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(raw), '-ac', '1', '-ar', '44100', str(r44)], check=True)
+            s_wav = tmp / f"{l['id']}_{take}_s.wav"
+            psola_tempo(r44, s_wav)
+            mp3 = l['file'].parent / 'takes' / f"{l['id']}_one{take}.mp3"
             mp3.parent.mkdir(parents=True, exist_ok=True)
             subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(s_wav), '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11',
                             '-ar', '44100', '-codec:a', 'libmp3lame', '-q:a', '2', str(mp3)], check=True)
             words = mv.transcribe(mp3, whisper)
-            acc = SequenceMatcher(None, want, mv.norm_words(' '.join(w['text'] for w in words))).ratio()
+            got = mv.norm_words(' '.join(w['text'] for w in words))
+            fix = lambda ws: ' '.join(ws).replace('a hundred and fifty', '150').replace('a hundred thousand', '100000').split()
+            acc = SequenceMatcher(None, fix(want), fix(got)).ratio()
+            length = len(y) / model.sr / TEMPO
+            hz = median_hz(s_wav)
+            drift = 12 * math.log2(hz / TARGET_HZ) if hz else 99
             score, notes = tone_score(s_wav, words, SHAPE[l['id']])
-            total = score if acc >= 0.99 else -1 + acc
-            print(f"{l['id']:9} take {take}  words {acc:.2f}  tone {score:.2f}  [{notes}]  \"{text}\"", flush=True)
+            ok = acc >= 0.97 and length <= l['slot_s'] + mv.MARGIN_S and abs(drift) <= MAX_DRIFT
+            total = score - abs(drift) * 0.05 if ok else -10 + acc - abs(drift) * 0.1 - max(0, length - l['slot_s'] - mv.MARGIN_S)
+            print(f"{l['id']:9} take {take}  words {acc:.2f}  {length:.2f}/{l['slot_s']:.2f}s  {hz:4.0f}Hz ({drift:+.1f}st)  tone {score:.2f} [{notes}]  {'OK' if ok else '--'}", flush=True)
             if best is None or total > best[0]:
                 best = (total, mp3, words)
         total, mp3, words = best
