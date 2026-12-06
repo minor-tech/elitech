@@ -104,6 +104,7 @@ def main():
     ap.add_argument('--takes', type=int, default=4)
     ap.add_argument('--max-takes', type=int, default=8)
     ap.add_argument('--device', default='cpu')
+    ap.add_argument('--seed', type=int, default=900, help='change to get a fresh set of takes')
     args = ap.parse_args()
     import torch, torchaudio as ta, librosa
     from chatterbox.tts import ChatterboxTTS
@@ -122,7 +123,7 @@ def main():
         best, take = None, 0
         while take < args.takes or (take < args.max_takes and (best is None or best[0] < need + 0.5)):
             take += 1
-            torch.manual_seed(900 + take * 997 + sum(map(ord, l['id'])))
+            torch.manual_seed(args.seed + take * 997 + sum(map(ord, l['id'])))
             text = texts[(take - 1) % len(texts)]
             wav = model.generate(text, audio_prompt_path=str(ref), **GEN)
             y, _ = librosa.effects.trim(wav.squeeze(0).cpu().numpy(), top_db=40)
@@ -132,7 +133,7 @@ def main():
             subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(raw), '-ac', '1', '-ar', '44100', str(r44)], check=True)
             s_wav = tmp / f"{l['id']}_{take}_s.wav"
             psola_tempo(r44, s_wav)
-            mp3 = l['file'].parent / 'takes' / f"{l['id']}_one{take}.mp3"
+            mp3 = l['file'].parent / 'takes' / f"{l['id']}_one{args.seed}_{take}.mp3"
             mp3.parent.mkdir(parents=True, exist_ok=True)
             subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(s_wav), '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11',
                             '-ar', '44100', '-codec:a', 'libmp3lame', '-q:a', '2', str(mp3)], check=True)

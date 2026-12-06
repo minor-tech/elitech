@@ -2,41 +2,41 @@
  {
   "text": "But",
   "startMs": 0.0,
-  "endMs": 100.0
+  "endMs": 140.0
  },
  {
   "text": "then",
-  "startMs": 100.0,
-  "endMs": 180.0
+  "startMs": 140.0,
+  "endMs": 280.0
  },
  {
   "text": "one",
-  "startMs": 180.0,
-  "endMs": 340.0
+  "startMs": 280.0,
+  "endMs": 480.0
  },
  {
   "text": "night,",
-  "startMs": 340.0,
-  "endMs": 540.0
+  "startMs": 480.0,
+  "endMs": 720.0
  },
  {
   "text": "my",
-  "startMs": 740.0,
-  "endMs": 840.0
+  "startMs": 900.0,
+  "endMs": 1020.0
  },
  {
   "text": "naps",
-  "startMs": 840.0,
-  "endMs": 1060.0
- },
- {
-  "text": "started",
-  "startMs": 1060.0,
+  "startMs": 1020.0,
   "endMs": 1260.0
  },
  {
-  "text": "shrinking.",
+  "text": "started",
   "startMs": 1260.0,
-  "endMs": 1520.0
+  "endMs": 1500.0
+ },
+ {
+  "text": "shrinking.",
+  "startMs": 1500.0,
+  "endMs": 1740.0
  }
 ]

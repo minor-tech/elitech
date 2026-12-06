@@ -22,7 +22,7 @@ export const dialogue: Line[] = [
   {id: 'thing', character: 'heart', text: "Then he did the one thing nobody in this town ever tries.", fromFrame: 1237, toFrame: 1320, voiceFile: 'assets/audio/heart/voiceover/thing.mp3'},
   {id: 'sleep', character: 'heart', text: "He went to sleep.", fromFrame: 1334, toFrame: 1367, voiceFile: 'assets/audio/heart/voiceover/sleep.mp3'},
   {id: 'awake', character: 'heart', text: "Now everyone in this body is awake all night.", fromFrame: 1407, toFrame: 1465, voiceFile: 'assets/audio/heart/voiceover/awake.mp3'},
-  {id: 'exceptme', character: 'heart', text: "Except me.", fromFrame: 1471, toFrame: 1494, voiceFile: 'assets/audio/heart/voiceover/exceptme.mp3'},
+  {id: 'exceptme', character: 'heart', text: "Except me.", fromFrame: 1471, toFrame: 1494, voiceFile: 'assets/audio/heart/voiceover/exceptme.mp3', delay: 8},
 ];
 export const L = (id: string) => {
   const l = dialogue.find((x) => x.id === id);

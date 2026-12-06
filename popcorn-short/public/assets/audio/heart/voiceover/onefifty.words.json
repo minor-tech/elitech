@@ -2,46 +2,46 @@
  {
   "text": "150",
   "startMs": 0.0,
-  "endMs": 500.0
+  "endMs": 520.0
  },
  {
   "text": "beats",
-  "startMs": 500.0,
-  "endMs": 800.0
+  "startMs": 520.0,
+  "endMs": 840.0
  },
  {
   "text": "a",
-  "startMs": 800.0,
-  "endMs": 920.0
+  "startMs": 840.0,
+  "endMs": 1000.0
  },
  {
   "text": "minute,",
-  "startMs": 920.0,
-  "endMs": 1080.0
+  "startMs": 1000.0,
+  "endMs": 1200.0
  },
  {
   "text": "almost",
-  "startMs": 1220.0,
-  "endMs": 1420.0
+  "startMs": 1360.0,
+  "endMs": 1600.0
  },
  {
   "text": "no",
-  "startMs": 1420.0,
-  "endMs": 1720.0
- },
- {
-  "text": "nap",
-  "startMs": 1720.0,
+  "startMs": 1600.0,
   "endMs": 1900.0
  },
  {
-  "text": "at",
+  "text": "nap",
   "startMs": 1900.0,
-  "endMs": 2000.0
+  "endMs": 2080.0
+ },
+ {
+  "text": "at",
+  "startMs": 2080.0,
+  "endMs": 2220.0
  },
  {
   "text": "all.",
-  "startMs": 2000.0,
-  "endMs": 2160.0
+  "startMs": 2220.0,
+  "endMs": 2340.0
  }
 ]

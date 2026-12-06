@@ -7,16 +7,16 @@
  {
   "text": "went",
   "startMs": 100.0,
-  "endMs": 220.0
+  "endMs": 200.0
  },
  {
   "text": "to",
-  "startMs": 220.0,
-  "endMs": 320.0
+  "startMs": 200.0,
+  "endMs": 300.0
  },
  {
   "text": "sleep.",
-  "startMs": 320.0,
-  "endMs": 500.0
+  "startMs": 300.0,
+  "endMs": 440.0
  }
 ]

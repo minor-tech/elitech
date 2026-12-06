@@ -13,7 +13,8 @@ const pop = (f: number, at: number) => sp(f, at, {mass: 1, damping: 9});
 
 const srcFrame = (f: number) => (f % 2 === 0 || shotAt(f - 1) !== shotAt(f) ? f : f - 1);
 const pad = (n: number) => String(n).padStart(4, '0');
-const endCard = F0('exceptme') + (T.exceptme?.voicedTo ?? 30) + 8;
+const delayOf = (id: string) => dialogue.find((x) => x.id === id)?.delay ?? 0;
+const endCard = F0('exceptme') + delayOf('exceptme') + (T.exceptme?.voicedTo ?? 30) + 8;
 
 // ---------------------------------------------------------------- picture
 const Picture: React.FC = () => {
@@ -216,8 +217,9 @@ const bare = (s: string) => s.replace(/[^A-Z']/g, '');
 const WORDS: W[] = dialogue.flatMap((l) => {
   const t = T[l.id];
   if (!t) return [];
-  const lineEnd = Math.min(l.toFrame, l.fromFrame + t.voicedTo + 10);
-  const raw = t.words.map((w, i) => ({text: w.text.replace(/^\.+/, '').toUpperCase(), start: l.fromFrame + w.frame, end: i < t.words.length - 1 ? l.fromFrame + t.words[i + 1].frame : lineEnd}));
+  const base = l.fromFrame + (l.delay ?? 0);
+  const lineEnd = Math.max(base + t.voicedTo, Math.min(l.toFrame, base + t.voicedTo + 10));
+  const raw = t.words.map((w, i) => ({text: w.text.replace(/^\.+/, '').toUpperCase(), start: base + w.frame, end: i < t.words.length - 1 ? base + t.words[i + 1].frame : lineEnd}));
   const out: W[] = [];
   let carry: {text: string; start: number} | null = null;
   for (let i = 0; i < raw.length; i++) {
@@ -254,7 +256,7 @@ const Captions: React.FC = () => {
 
 // ---------------------------------------------------------------- sound
 const a = (n: string) => `assets/audio/lib/${n}.mp3`;
-const voicedEnd = (id: string) => F0(id) + (T[id]?.voicedTo ?? 0);
+const voicedEnd = (id: string) => F0(id) + delayOf(id) + (T[id]?.voicedTo ?? 0);
 const beatVol = (f: number) => {
   const s = shotAt(f);
   if (s === 'lights' && f >= B.lightsout && f < B.lightsout + 26) return 0;
@@ -298,7 +300,7 @@ const HeartSound: React.FC = () => (
   <>
     <Html5Audio src={staticFile(a('music_lemon'))} loop volume={musicVol} />
     {dialogue.map((l) => (
-      <Sequence key={l.id} name={`VO ${l.id}`} from={l.fromFrame} durationInFrames={Math.max(1, (T[l.id]?.durationFrames ?? 1) + 2)} layout="none">
+      <Sequence key={l.id} name={`VO ${l.id}`} from={l.fromFrame + (l.delay ?? 0)} durationInFrames={Math.max(1, (T[l.id]?.durationFrames ?? 1) + 2)} layout="none">
         <Html5Audio src={staticFile(l.voiceFile)} />
       </Sequence>
     ))}
@@ -314,7 +316,7 @@ const HeartSound: React.FC = () => (
     ))}
     {CUES.map((c, i) => (
       <Sequence key={i} name={`SFX ${c.file.split('/').pop()}`} from={Math.max(0, c.at)} layout="none">
-        <Html5Audio src={staticFile(c.file)} volume={c.vol} />
+        <Html5Audio src={staticFile(c.file)} volume={(fr) => c.vol * Math.min(1, (B.total - 1 - (c.at + fr)) / 8)} />
       </Sequence>
     ))}
     {CUTS.map((c, i) => (

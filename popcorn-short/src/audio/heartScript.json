@@ -1,27 +1,133 @@
 {
-  "_doc": "In this body, every organ takes a day off. Except me. (Heart narrates). pause = frames of action before the line. Story loop labels in SCRIPT-heart.md",
-  "tail": 75,
-  "lines": [
-    {"id": "open", "character": "heart", "pause": 6, "text": "In this body, every organ takes a day off."},
-    {"id": "except", "character": "heart", "pause": 4, "text": "Except me."},
-    {"id": "stomach", "character": "heart", "pause": 34, "text": "The stomach naps between meals."},
-    {"id": "muscles", "character": "heart", "pause": 8, "text": "Your muscles go limp every night."},
-    {"id": "brain", "character": "heart", "pause": 8, "text": "And the brain? Spends half the night watching movies."},
-    {"id": "me", "character": "heart", "pause": 14, "text": "Me? A hundred thousand beats a day."},
-    {"id": "stop", "character": "heart", "pause": 6, "text": "If I stop for four minutes... the lights go out."},
-    {"id": "billion", "character": "heart", "pause": 24, "text": "Three billion beats. Zero days off."},
-    {"id": "how", "character": "heart", "pause": 6, "text": "So how am I not tired?"},
-    {"id": "coffee", "character": "heart", "pause": 14, "text": "Everyone thinks I've got a secret. Coffee? Nope."},
-    {"id": "battery", "character": "heart", "pause": 10, "text": "A battery? Nope."},
-    {"id": "nap", "character": "heart", "pause": 14, "text": "I nap. Between. Every. Beat."},
-    {"id": "work", "character": "heart", "pause": 10, "text": "Work a third of a second. Rest half a second."},
-    {"id": "napped", "character": "heart", "pause": 6, "text": "I've napped more than anyone in this town."},
-    {"id": "night", "character": "heart", "pause": 16, "text": "But then one night, my naps started shrinking."},
-    {"id": "faster", "character": "heart", "pause": 28, "text": "Faster beat, shorter nap."},
-    {"id": "onefifty", "character": "heart", "pause": 6, "text": "A hundred and fifty beats a minute. Almost no nap at all."},
-    {"id": "thing", "character": "heart", "pause": 14, "text": "Then he did the one thing nobody in this town ever tries."},
-    {"id": "sleep", "character": "heart", "pause": 14, "text": "He went to sleep."},
-    {"id": "awake", "character": "heart", "pause": 40, "text": "Now everyone in this body is awake all night."},
-    {"id": "exceptme", "character": "heart", "pause": 6, "text": "Except me."}
-  ]
+ "_doc": "In this body, every organ takes a day off. Except me. (Heart narrates). pause = frames of action before the line. Story loop labels in SCRIPT-heart.md",
+ "tail": 75,
+ "lines": [
+  {
+   "id": "open",
+   "character": "heart",
+   "pause": 6,
+   "text": "In this body, every organ takes a day off."
+  },
+  {
+   "id": "except",
+   "character": "heart",
+   "pause": 4,
+   "text": "Except me."
+  },
+  {
+   "id": "stomach",
+   "character": "heart",
+   "pause": 34,
+   "text": "The stomach naps between meals."
+  },
+  {
+   "id": "muscles",
+   "character": "heart",
+   "pause": 8,
+   "text": "Your muscles go limp every night."
+  },
+  {
+   "id": "brain",
+   "character": "heart",
+   "pause": 8,
+   "text": "And the brain? Spends half the night watching movies."
+  },
+  {
+   "id": "me",
+   "character": "heart",
+   "pause": 14,
+   "text": "Me? A hundred thousand beats a day."
+  },
+  {
+   "id": "stop",
+   "character": "heart",
+   "pause": 6,
+   "text": "If I stop for four minutes... the lights go out."
+  },
+  {
+   "id": "billion",
+   "character": "heart",
+   "pause": 24,
+   "text": "Three billion beats. Zero days off."
+  },
+  {
+   "id": "how",
+   "character": "heart",
+   "pause": 6,
+   "text": "So how am I not tired?"
+  },
+  {
+   "id": "coffee",
+   "character": "heart",
+   "pause": 14,
+   "text": "Everyone thinks I've got a secret. Coffee? Nope."
+  },
+  {
+   "id": "battery",
+   "character": "heart",
+   "pause": 10,
+   "text": "A battery? Nope."
+  },
+  {
+   "id": "nap",
+   "character": "heart",
+   "pause": 14,
+   "text": "I nap. Between. Every. Beat."
+  },
+  {
+   "id": "work",
+   "character": "heart",
+   "pause": 10,
+   "text": "Work a third of a second. Rest half a second."
+  },
+  {
+   "id": "napped",
+   "character": "heart",
+   "pause": 6,
+   "text": "I've napped more than anyone in this town."
+  },
+  {
+   "id": "night",
+   "character": "heart",
+   "pause": 16,
+   "text": "But then one night, my naps started shrinking."
+  },
+  {
+   "id": "faster",
+   "character": "heart",
+   "pause": 28,
+   "text": "Faster beat, shorter nap."
+  },
+  {
+   "id": "onefifty",
+   "character": "heart",
+   "pause": 6,
+   "text": "A hundred and fifty beats a minute. Almost no nap at all."
+  },
+  {
+   "id": "thing",
+   "character": "heart",
+   "pause": 14,
+   "text": "Then he did the one thing nobody in this town ever tries."
+  },
+  {
+   "id": "sleep",
+   "character": "heart",
+   "pause": 14,
+   "text": "He went to sleep."
+  },
+  {
+   "id": "awake",
+   "character": "heart",
+   "pause": 40,
+   "text": "Now everyone in this body is awake all night."
+  },
+  {
+   "id": "exceptme",
+   "character": "heart",
+   "pause": 6,
+   "text": "Except me.",
+   "delay": 8
+  }
+ ]
 }
