@@ -2,36 +2,36 @@
  {
   "text": "Me?",
   "startMs": 0.0,
-  "endMs": 260.0
+  "endMs": 200.0
  },
  {
   "text": "A",
-  "startMs": 500.0,
-  "endMs": 640.0
+  "startMs": 600.0,
+  "endMs": 720.0
  },
  {
   "text": "hundred",
-  "startMs": 640.0,
-  "endMs": 840.0
+  "startMs": 720.0,
+  "endMs": 940.0
  },
  {
   "text": "thousand",
-  "startMs": 840.0,
-  "endMs": 1120.0
+  "startMs": 940.0,
+  "endMs": 1220.0
  },
  {
   "text": "beats",
-  "startMs": 1120.0,
-  "endMs": 1340.0
+  "startMs": 1220.0,
+  "endMs": 1480.0
  },
  {
   "text": "a",
-  "startMs": 1340.0,
-  "endMs": 1540.0
+  "startMs": 1480.0,
+  "endMs": 1620.0
  },
  {
-  "text": "day!",
-  "startMs": 1540.0,
+  "text": "day.",
+  "startMs": 1620.0,
   "endMs": 1760.0
  }
 ]

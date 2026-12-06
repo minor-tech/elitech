@@ -7,46 +7,46 @@
  {
   "text": "a",
   "startMs": 160.0,
-  "endMs": 300.0
+  "endMs": 340.0
  },
  {
   "text": "third",
-  "startMs": 300.0,
-  "endMs": 420.0
+  "startMs": 340.0,
+  "endMs": 600.0
  },
  {
   "text": "of",
-  "startMs": 420.0,
-  "endMs": 540.0
+  "startMs": 600.0,
+  "endMs": 740.0
  },
  {
   "text": "a",
-  "startMs": 540.0,
-  "endMs": 620.0
- },
- {
-  "text": "second.",
-  "startMs": 620.0,
+  "startMs": 740.0,
   "endMs": 820.0
  },
  {
-  "text": "Rest",
-  "startMs": 1100.0,
-  "endMs": 1260.0
+  "text": "second.",
+  "startMs": 820.0,
+  "endMs": 1040.0
  },
  {
-  "text": "half",
-  "startMs": 1260.0,
+  "text": "Rest",
+  "startMs": 1360.0,
   "endMs": 1500.0
  },
  {
-  "text": "a",
+  "text": "half",
   "startMs": 1500.0,
-  "endMs": 1620.0
+  "endMs": 1780.0
+ },
+ {
+  "text": "a",
+  "startMs": 1780.0,
+  "endMs": 1900.0
  },
  {
   "text": "second.",
-  "startMs": 1620.0,
-  "endMs": 1840.0
+  "startMs": 1900.0,
+  "endMs": 2100.0
  }
 ]

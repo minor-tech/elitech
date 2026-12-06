@@ -2,16 +2,16 @@
  {
   "text": "A",
   "startMs": 0.0,
-  "endMs": 100.0
+  "endMs": 60.0
  },
  {
   "text": "battery?",
-  "startMs": 100.0,
-  "endMs": 420.0
+  "startMs": 60.0,
+  "endMs": 320.0
  },
  {
   "text": "Nope.",
-  "startMs": 700.0,
-  "endMs": 920.0
+  "startMs": 620.0,
+  "endMs": 860.0
  }
 ]

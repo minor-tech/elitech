@@ -2,31 +2,31 @@
  {
   "text": "Your",
   "startMs": 0.0,
-  "endMs": 140.0
+  "endMs": 120.0
  },
  {
   "text": "muscles",
-  "startMs": 140.0,
+  "startMs": 120.0,
   "endMs": 360.0
  },
  {
   "text": "go",
   "startMs": 360.0,
-  "endMs": 580.0
+  "endMs": 600.0
  },
  {
   "text": "limp",
-  "startMs": 580.0,
-  "endMs": 780.0
+  "startMs": 600.0,
+  "endMs": 820.0
  },
  {
   "text": "every",
-  "startMs": 780.0,
-  "endMs": 1140.0
+  "startMs": 820.0,
+  "endMs": 1100.0
  },
  {
   "text": "night.",
-  "startMs": 1140.0,
-  "endMs": 1400.0
+  "startMs": 1100.0,
+  "endMs": 1320.0
  }
 ]

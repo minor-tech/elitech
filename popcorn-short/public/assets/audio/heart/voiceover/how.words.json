@@ -1,32 +1,32 @@
 [
  {
-  "text": "So,",
+  "text": "So",
   "startMs": 0.0,
-  "endMs": 240.0
+  "endMs": 160.0
  },
  {
   "text": "how",
-  "startMs": 500.0,
-  "endMs": 600.0
+  "startMs": 160.0,
+  "endMs": 340.0
  },
  {
   "text": "am",
-  "startMs": 600.0,
-  "endMs": 700.0
+  "startMs": 340.0,
+  "endMs": 460.0
  },
  {
   "text": "I",
-  "startMs": 700.0,
-  "endMs": 780.0
+  "startMs": 460.0,
+  "endMs": 580.0
  },
  {
   "text": "not",
-  "startMs": 780.0,
-  "endMs": 880.0
+  "startMs": 580.0,
+  "endMs": 720.0
  },
  {
   "text": "tired?",
-  "startMs": 880.0,
-  "endMs": 1160.0
+  "startMs": 720.0,
+  "endMs": 1000.0
  }
 ]

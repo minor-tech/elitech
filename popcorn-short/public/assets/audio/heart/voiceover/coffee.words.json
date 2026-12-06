@@ -2,41 +2,41 @@
  {
   "text": "Everyone",
   "startMs": 0.0,
-  "endMs": 220.0
+  "endMs": 280.0
  },
  {
   "text": "thinks",
-  "startMs": 220.0,
-  "endMs": 400.0
+  "startMs": 280.0,
+  "endMs": 500.0
  },
  {
   "text": "I've",
-  "startMs": 400.0,
-  "endMs": 540.0
+  "startMs": 500.0,
+  "endMs": 700.0
  },
  {
   "text": "got",
-  "startMs": 540.0,
-  "endMs": 660.0
+  "startMs": 700.0,
+  "endMs": 820.0
  },
  {
   "text": "a",
-  "startMs": 660.0,
-  "endMs": 740.0
+  "startMs": 820.0,
+  "endMs": 900.0
  },
  {
   "text": "secret.",
-  "startMs": 740.0,
-  "endMs": 920.0
+  "startMs": 900.0,
+  "endMs": 1140.0
  },
  {
   "text": "Coffee?",
-  "startMs": 1260.0,
-  "endMs": 1460.0
+  "startMs": 1420.0,
+  "endMs": 1680.0
  },
  {
   "text": "Nope.",
-  "startMs": 1840.0,
-  "endMs": 2060.0
+  "startMs": 1980.0,
+  "endMs": 2200.0
  }
 ]

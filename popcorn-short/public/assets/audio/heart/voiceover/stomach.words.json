@@ -1,27 +1,27 @@
 [
  {
-  "text": "The",
+  "text": "the",
   "startMs": 0.0,
   "endMs": 60.0
  },
  {
   "text": "stomach",
   "startMs": 60.0,
-  "endMs": 260.0
+  "endMs": 340.0
  },
  {
   "text": "naps",
-  "startMs": 260.0,
-  "endMs": 560.0
+  "startMs": 340.0,
+  "endMs": 700.0
  },
  {
   "text": "between",
-  "startMs": 560.0,
-  "endMs": 760.0
+  "startMs": 700.0,
+  "endMs": 920.0
  },
  {
-  "text": "meals.",
-  "startMs": 760.0,
-  "endMs": 1020.0
+  "text": "meals?",
+  "startMs": 920.0,
+  "endMs": 1220.0
  }
 ]
