@@ -1,0 +1,375 @@
+{
+ "id": "dental",
+ "business": "Sunny Smile Clinic",
+ "avatar": "tooth",
+ "cta": "SMILE",
+ "ctaTitle": "Want this for *your clinic?*",
+ "kinds": [
+  [
+   "Dental",
+   "tooth"
+  ],
+  [
+   "After hours",
+   "moon"
+  ],
+  [
+   "Urgent care",
+   "fire"
+  ]
+ ],
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Your clinic is closed. The toothache isn't. Here's how an AI agent books it anyway.",
+   "headline": "Your Clinic Is *Closed*. The Toothache Isn't.",
+   "hl": [
+    "closed",
+    "toothache",
+    "anyway"
+   ],
+   "items": []
+  },
+  {
+   "id": "s1",
+   "step": 1,
+   "text": "Ten PM. A patient writes: my tooth really hurts.",
+   "headline": "Patient writes at *10 PM*",
+   "hl": [
+    "ten",
+    "hurts"
+   ],
+   "stickers": [
+    [
+     "After hours",
+     "moon",
+     0
+    ]
+   ],
+   "items": [
+    {
+     "t": "out",
+     "text": "Hi, my tooth really hurts 😣",
+     "at": -1.4
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "step": 2,
+   "text": "The AI asks two quick questions. Swelling? Fever?",
+   "headline": "AI checks *how bad*",
+   "hl": [
+    "two",
+    "swelling",
+    "fever"
+   ],
+   "stickers": [
+    [
+     "Triage in chat",
+     "chat",
+     1
+    ]
+   ],
+   "items": [
+    {
+     "t": "typing",
+     "at": 0,
+     "until": 0.6
+    },
+    {
+     "t": "in",
+     "text": "Sorry to hear that. Two quick questions:\nAny swelling? Any fever?",
+     "at": 0.6
+    },
+    {
+     "t": "buttons",
+     "labels": [
+      "Swelling",
+      "Fever",
+      "Neither"
+     ],
+     "at": 1.0,
+     "pick": 0,
+     "pickAt": -0.4
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "step": 3,
+   "text": "Swelling, yes. It's flagged urgent, and offered the first slot tomorrow.",
+   "headline": "Urgent? *Flagged*",
+   "hl": [
+    "swelling",
+    "urgent",
+    "first"
+   ],
+   "stickers": [
+    [
+     "Urgent first",
+     "fire",
+     0
+    ]
+   ],
+   "items": [
+    {
+     "t": "in",
+     "text": "🔴 Marked urgent. First slot tomorrow:",
+     "at": 1.0
+    },
+    {
+     "t": "buttons",
+     "labels": [
+      "Tue 8:30 AM",
+      "Tue 9:15 AM",
+      "Other times"
+     ],
+     "at": 1.5
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "step": 4,
+   "text": "Eight thirty AM. Booked, without anyone at the desk.",
+   "headline": "Booked for *8:30 AM*",
+   "hl": [
+    "eight",
+    "booked",
+    "desk"
+   ],
+   "stickers": [
+    [
+     "Booked in 1 minute",
+     "check",
+     1
+    ]
+   ],
+   "items": [
+    {
+     "t": "pickbtn",
+     "at": 0.1
+    },
+    {
+     "t": "in",
+     "text": "✅ You're booked: Tue 8:30 AM with Dr. Otieno.",
+     "at": 1.2
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "step": 5,
+   "text": "New patient? Name, allergies, insurance. Filled right in the chat.",
+   "headline": "New patient *form*",
+   "hl": [
+    "new",
+    "allergies",
+    "chat"
+   ],
+   "stickers": [
+    [
+     "No clipboard",
+     "clipboard",
+     0
+    ]
+   ],
+   "items": [
+    {
+     "t": "form",
+     "at": 0.3,
+     "fields": [
+      [
+       "Name",
+       "Brian Mwangi"
+      ],
+      [
+       "Allergies",
+       "Penicillin"
+      ],
+      [
+       "Insurance",
+       "SHA"
+      ]
+     ],
+     "fillAt": [
+      1.0,
+      2.0,
+      3.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "step": 6,
+   "text": "It sends the location, and what to bring.",
+   "headline": "Directions + *what to bring*",
+   "hl": [
+    "location",
+    "bring"
+   ],
+   "stickers": [
+    [
+     "Map pin",
+     "pin",
+     1
+    ]
+   ],
+   "items": [
+    {
+     "t": "pin",
+     "label": "Sunny Smile Clinic · Ngong Rd",
+     "at": 0.3
+    },
+    {
+     "t": "in",
+     "text": "Bring your ID and insurance card 🪪",
+     "at": 1.3
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "step": 7,
+   "text": "At eight, the front desk opens the calendar. Urgent, in red, at the top.",
+   "headline": "Front desk *sees it first*",
+   "hl": [
+    "eight",
+    "calendar",
+    "red"
+   ],
+   "stickers": [
+    [
+     "Calendar fills itself",
+     "calendar",
+     0
+    ]
+   ],
+   "panel": {
+    "t": "dashboard",
+    "title": "Front desk · Tuesday",
+    "at": 0.6,
+    "rows": [
+     [
+      "8:30",
+      "Brian M. · Toothache",
+      "URGENT · SWELLING",
+      true
+     ],
+     [
+      "9:15",
+      "Faith K. · Cleaning",
+      "",
+      false
+     ],
+     [
+      "10:00",
+      "John O. · Filling",
+      "",
+      false
+     ]
+    ],
+    "newAt": 1.4
+   },
+   "items": []
+  },
+  {
+   "id": "s8",
+   "step": 8,
+   "text": "After treatment: aftercare tips, and a check in two days later.",
+   "headline": "Aftercare + *check-in*",
+   "hl": [
+    "aftercare",
+    "two"
+   ],
+   "stickers": [
+    [
+     "Patients feel cared for",
+     "heart",
+     1
+    ]
+   ],
+   "items": [
+    {
+     "t": "in",
+     "text": "Aftercare tips:\n• No hot drinks for 2 hours\n• Rinse gently with salt water",
+     "at": 0.3
+    },
+    {
+     "t": "in",
+     "text": "Hi Brian, how's the tooth feeling today?",
+     "at": -1.4
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "step": 9,
+   "text": "Six months later, it books the checkup.",
+   "headline": "Books the *next checkup*",
+   "hl": [
+    "six",
+    "checkup"
+   ],
+   "stickers": [
+    [
+     "Empty slots fill",
+     "calendar",
+     0
+    ]
+   ],
+   "items": [
+    {
+     "t": "in",
+     "text": "It's been 6 months, Brian. Time for your checkup?",
+     "at": 0.2
+    },
+    {
+     "t": "buttons",
+     "labels": [
+      "Book my checkup",
+      "Later"
+     ],
+     "at": 0.7,
+     "pick": 0,
+     "pickAt": -0.5
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "step": 10,
+   "text": "And any time, one tap brings in your team.",
+   "headline": "Want a person? *One tap.*",
+   "hl": [
+    "one",
+    "team"
+   ],
+   "stickers": [
+    [
+     "Your team takes over",
+     "users",
+     1
+    ]
+   ],
+   "items": [
+    {
+     "t": "handoff",
+     "name": "Reception",
+     "at": 0.6
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "cta": true,
+   "text": "Comment SMILE, and I'll set this up for your clinic.",
+   "hl": [
+    "smile"
+   ],
+   "items": []
+  }
+ ]
+}

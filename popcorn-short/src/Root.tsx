@@ -12,6 +12,7 @@ import {MATATU3D_FRAMES, Matatu3D} from './matatu3d/Matatu3D';
 import {HEART_FRAMES, HeartShort} from './heart/HeartShort';
 import {SODA_FRAMES, SodaShort} from './soda/SodaShort';
 import {STEPDEMO_FRAMES, StepDemo} from './stepdemo/StepDemo';
+import {STEP_VIDEOS} from './steps/videos';
 import {FPS, HEIGHT, TOTAL_FRAMES, WIDTH} from './theme';
 
 export const RemotionRoot: React.FC = () => (
@@ -37,6 +38,10 @@ export const RemotionRoot: React.FC = () => (
     {/* Video #4: "Your Teeth When You Sip Soda All Day" */}
     {/* 3 s style test: clean phone + numbered-steps explainer look */}
     <Composition id="StepDemo" component={StepDemo} durationInFrames={STEPDEMO_FRAMES} fps={FPS} width={WIDTH} height={HEIGHT} />
+    {/* Step-explainer series: WhatsApp AI agent for salons, dental clinics, real estate, designer sellers */}
+    {Object.entries(STEP_VIDEOS).map(([id, v]) => (
+      <Composition key={id} id={id} component={v.C} durationInFrames={v.frames} fps={FPS} width={WIDTH} height={HEIGHT} />
+    ))}
     <Composition id="SodaShort" component={SodaShort} durationInFrames={SODA_FRAMES} fps={FPS} width={WIDTH} height={HEIGHT} />
   </>
 );

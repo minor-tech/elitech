@@ -1,0 +1,354 @@
+{
+ "id": "realestate",
+ "business": "Nyumba Realty",
+ "avatar": "house",
+ "cta": "HOME",
+ "ctaTitle": "Want this for *your listings?*",
+ "kinds": [
+  [
+   "Rentals",
+   "house"
+  ],
+  [
+   "Sales",
+   "tag"
+  ],
+  [
+   "Agents",
+   "users"
+  ]
+ ],
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Is this still available? Every agent knows this message. Here's how an AI agent turns it into a viewing.",
+   "headline": "*“Is This Still Available?”*",
+   "hl": [
+    "available",
+    "viewing"
+   ],
+   "items": []
+  },
+  {
+   "id": "s1",
+   "step": 1,
+   "text": "A buyer taps your listing ad, and asks: is this still available?",
+   "headline": "Buyer messages from an *ad*",
+   "hl": [
+    "listing",
+    "available"
+   ],
+   "stickers": [
+    [
+     "From Instagram ad",
+     "photo",
+     0
+    ]
+   ],
+   "items": [
+    {
+     "t": "out",
+     "quote": "3 bedroom · Kilimani · KSh 18.5M",
+     "text": "Is this still available?",
+     "at": -1.8
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "step": 2,
+   "text": "In seconds: photos, price, location, and a short video tour.",
+   "headline": "Instant *details*",
+   "hl": [
+    "seconds",
+    "photos",
+    "video"
+   ],
+   "stickers": [
+    [
+     "Replies in seconds",
+     "bolt",
+     1
+    ]
+   ],
+   "items": [
+    {
+     "t": "typing",
+     "at": 0,
+     "until": 0.5
+    },
+    {
+     "t": "media",
+     "kind": "house",
+     "caption": "Yes! 3 bed · 2 bath · Kilimani\nKSh 18.5M · ▶ 1-min video tour",
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "step": 3,
+   "text": "Then three questions. Buying or renting? Budget? When do you want to move?",
+   "headline": "Three *questions*",
+   "hl": [
+    "three",
+    "budget",
+    "move"
+   ],
+   "stickers": [
+    [
+     "Qualified lead",
+     "check",
+     0
+    ]
+   ],
+   "items": [
+    {
+     "t": "in",
+     "text": "Buying or renting?",
+     "at": 0.6
+    },
+    {
+     "t": "out",
+     "text": "Buying",
+     "at": 1.6
+    },
+    {
+     "t": "in",
+     "text": "Budget?",
+     "at": 2.2
+    },
+    {
+     "t": "out",
+     "text": "Up to 20M",
+     "at": 2.9
+    },
+    {
+     "t": "in",
+     "text": "When do you want to move?",
+     "at": 3.3
+    },
+    {
+     "t": "out",
+     "text": "This month",
+     "at": -0.5
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "step": 4,
+   "text": "Buying, in budget, this month. It's flagged as a hot lead.",
+   "headline": "*Hot lead*? Flagged",
+   "hl": [
+    "budget",
+    "hot"
+   ],
+   "stickers": [
+    [
+     "Hot leads first",
+     "fire",
+     1
+    ]
+   ],
+   "panel": {
+    "t": "lead",
+    "at": 0.8,
+    "name": "Grace W.",
+    "tags": [
+     "Buying",
+     "KSh 20M",
+     "This month"
+    ]
+   },
+   "items": []
+  },
+  {
+   "id": "s5",
+   "step": 5,
+   "text": "It offers your free viewing times. Saturday, eleven AM.",
+   "headline": "Book a *viewing*",
+   "hl": [
+    "viewing",
+    "saturday",
+    "eleven"
+   ],
+   "stickers": [
+    [
+     "Your calendar",
+     "calendar",
+     0
+    ]
+   ],
+   "items": [
+    {
+     "t": "slots",
+     "at": 0.2,
+     "days": [
+      "Thu 12",
+      "Fri 13",
+      "Sat 14",
+      "Sun 15"
+     ],
+     "day": 2,
+     "times": [
+      "9:00 AM",
+      "11:00 AM",
+      "2:00 PM",
+      "4:00 PM"
+     ],
+     "taken": [
+      0,
+      2
+     ],
+     "pick": 1,
+     "pickAt": -0.6
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "step": 6,
+   "text": "The buyer gets the pin, your name, and what to bring.",
+   "headline": "Location + *your name*",
+   "hl": [
+    "pin",
+    "name"
+   ],
+   "stickers": [
+    [
+     "No back and forth",
+     "chat",
+     1
+    ]
+   ],
+   "items": [
+    {
+     "t": "pin",
+     "label": "Viewing · Sat 11:00 AM · Kilimani",
+     "at": 0.2
+    },
+    {
+     "t": "in",
+     "text": "Your agent: James K. 👋\nBring your ID for the gate.",
+     "at": 1.2
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "step": 7,
+   "text": "A reminder goes out the day before. One to confirm, two to reschedule.",
+   "headline": "Reminder *the day before*",
+   "hl": [
+    "reminder",
+    "confirm"
+   ],
+   "stickers": [
+    [
+     "Fewer no-shows",
+     "shield",
+     0
+    ]
+   ],
+   "items": [
+    {
+     "t": "in",
+     "text": "⏰ Viewing tomorrow, 11:00 AM.\nReply 1 to confirm, 2 to reschedule.",
+     "at": 0.3
+    },
+    {
+     "t": "out",
+     "text": "1",
+     "at": -1.0
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "step": 8,
+   "text": "After the viewing, it asks: what did you think?",
+   "headline": "After: *“What did you think?”*",
+   "hl": [
+    "think"
+   ],
+   "stickers": [
+    [
+     "Feedback captured",
+     "star",
+     1
+    ]
+   ],
+   "items": [
+    {
+     "t": "in",
+     "text": "How was the viewing? What did you think?",
+     "at": 0.6
+    },
+    {
+     "t": "out",
+     "text": "Loved it, but I need a bigger garden",
+     "at": -0.8
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "step": 9,
+   "text": "Not quite right? It sends three similar homes.",
+   "headline": "Sends *similar* homes",
+   "hl": [
+    "three",
+    "similar"
+   ],
+   "stickers": [
+    [
+     "Never lose the lead",
+     "heart",
+     0
+    ]
+   ],
+   "items": [
+    {
+     "t": "media",
+     "kind": "house2",
+     "caption": "4 bed · big garden · Lavington\nKSh 19.8M",
+     "at": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "step": 10,
+   "text": "Ready to talk numbers? One tap brings you in.",
+   "headline": "You *close the deal*",
+   "hl": [
+    "numbers",
+    "one"
+   ],
+   "stickers": [
+    [
+     "You take over",
+     "users",
+     1
+    ]
+   ],
+   "items": [
+    {
+     "t": "handoff",
+     "name": "James K.",
+     "at": 0.6
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "cta": true,
+   "text": "Comment HOME, and I'll set this up for your listings.",
+   "hl": [
+    "home"
+   ],
+   "items": []
+  }
+ ]
+}

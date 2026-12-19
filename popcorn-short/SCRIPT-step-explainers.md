@@ -18,7 +18,7 @@ All business names are made up. No numbers or claims that can't be shown on scre
 | 4 | Pick the **stylist** | She picks knotless braids, then her favourite stylist. | Photos of their work |
 | 5 | Only **free** chairs | Saturday. Only the free slots show. Ten AM. | No double booking |
 | 6 | One smart **question** | The AI asks one thing. Hair length? Shoulder length. Noted for the stylist. | Stylist comes prepared |
-| 7 | **Deposit** holds it | A small deposit holds the chair. | Fewer no-shows |
+| 7 | **M-Pesa** deposit holds it | A small deposit on M-Pesa holds the chair. | Fewer no-shows |
 | 8 | **Reminder** the day before | Friday, the reminder goes out by itself. One to confirm, two to move it. | No calls needed |
 | 9 | **Review** + rebook | After the visit, it asks for a review, and six weeks later: time for a touch-up? | Clients come back |
 | 10 | Want a person? **One tap.** | Want a real person? One tap brings in your team. | Your team takes over |
@@ -71,7 +71,7 @@ For sellers of designer clothes, bags, shoes and perfume who sell through WhatsA
 | 2 | AI finds the **item** | The AI finds it in your catalog. Price, colours, sizes, photos. | Replies in seconds |
 | 3 | Shows **what's in stock** | Only what's actually in stock. Black, medium. | No "sorry, sold out" |
 | 4 | **Proof** it's real | It sends the authenticity card and close-up photos. | Builds trust |
-| 5 | Pay in the **chat** | She pays right in the chat. | Pay link |
+| 5 | Pays with **M-Pesa** | She pays with M-Pesa, right in the chat. | Paid in seconds |
 | 6 | **Delivery** details | It takes her address and delivery time. | No back and forth |
 | 7 | **Tracking** updates | Packed. Out for delivery. Delivered. She sees every step. | Fewer "where is it?" |
 | 8 | **Sold out**? Waitlist | Sold out in a colour? She joins the waitlist and gets a message when it's back. | Never lose the sale |

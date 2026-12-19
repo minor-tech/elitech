@@ -1,0 +1,329 @@
+{
+ "id": "designer",
+ "business": "Luxe Closet KE",
+ "avatar": "bag",
+ "cta": "SHOP",
+ "ctaTitle": "Want this for *your store?*",
+ "kinds": [
+  [
+   "Bags",
+   "bag"
+  ],
+  [
+   "Shoes",
+   "shoe"
+  ],
+  [
+   "Perfume",
+   "perfume"
+  ]
+ ],
+ "lines": [
+  {
+   "id": "hook",
+   "text": "How designer sellers answer price, a hundred times a day, without typing.",
+   "headline": "*“Price?”* Answered Automatically",
+   "hl": [
+    "price",
+    "hundred",
+    "typing"
+   ],
+   "items": []
+  },
+  {
+   "id": "s1",
+   "step": 1,
+   "text": "A customer sends a screenshot of a bag, and one word. Price?",
+   "headline": "Customer sends a *screenshot*",
+   "hl": [
+    "screenshot",
+    "price"
+   ],
+   "stickers": [
+    [
+     "From Instagram",
+     "photo",
+     0
+    ]
+   ],
+   "items": [
+    {
+     "t": "outimg",
+     "kind": "bag",
+     "text": "Price?",
+     "at": -2.4
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "step": 2,
+   "text": "The AI finds it in your catalog. Price, colours, sizes, photos.",
+   "headline": "AI finds the *item*",
+   "hl": [
+    "catalog",
+    "price",
+    "photos"
+   ],
+   "stickers": [
+    [
+     "Replies in seconds",
+     "bolt",
+     1
+    ]
+   ],
+   "items": [
+    {
+     "t": "typing",
+     "at": 0,
+     "until": 0.5
+    },
+    {
+     "t": "media",
+     "kind": "bag",
+     "caption": "Monogram tote · KSh 18,500\nColours: Black, Tan · Sizes: M, L",
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "step": 3,
+   "text": "Only what's actually in stock. Black, medium.",
+   "headline": "Only what's *in stock*",
+   "hl": [
+    "stock",
+    "black"
+   ],
+   "stickers": [
+    [
+     "No “sorry, sold out”",
+     "check",
+     0
+    ]
+   ],
+   "items": [
+    {
+     "t": "buttons",
+     "labels": [
+      "Black · M  (2 left)",
+      "Black · L  (1 left)",
+      "Tan · M  (sold out)"
+     ],
+     "at": 0.3,
+     "pick": 0,
+     "pickAt": -0.7,
+     "dim": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "step": 4,
+   "text": "It sends the authenticity card, and close up photos.",
+   "headline": "*Proof* it's real",
+   "hl": [
+    "authenticity",
+    "photos"
+   ],
+   "stickers": [
+    [
+     "Builds trust",
+     "shield",
+     1
+    ]
+   ],
+   "items": [
+    {
+     "t": "media",
+     "kind": "cert",
+     "caption": "Authenticity card + close-ups ✔",
+     "at": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "step": 5,
+   "text": "She pays with M-Pesa, right in the chat.",
+   "headline": "Pays with *M-Pesa*",
+   "hl": [
+    "m-pesa",
+    "chat"
+   ],
+   "stickers": [
+    [
+     "Paid in seconds",
+     "check",
+     0
+    ]
+   ],
+   "items": [
+    {
+     "t": "mpesa",
+     "label": "Monogram tote",
+     "amount": "KSh 18,500",
+     "at": 0.2,
+     "paidAt": -0.6
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "step": 6,
+   "text": "It takes her address, and delivery time.",
+   "headline": "*Delivery* details",
+   "hl": [
+    "address",
+    "delivery"
+   ],
+   "stickers": [
+    [
+     "No back and forth",
+     "chat",
+     1
+    ]
+   ],
+   "items": [
+    {
+     "t": "in",
+     "text": "Where should we deliver?",
+     "at": 0.2
+    },
+    {
+     "t": "out",
+     "text": "Westlands, tomorrow after 2 PM",
+     "at": -0.7
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "step": 7,
+   "text": "Packed. Out for delivery. Delivered. She sees every step.",
+   "headline": "*Tracking* updates",
+   "hl": [
+    "packed",
+    "delivered",
+    "every"
+   ],
+   "stickers": [
+    [
+     "Fewer “where is it?”",
+     "truck",
+     0
+    ]
+   ],
+   "items": [
+    {
+     "t": "track",
+     "steps": [
+      "Packed",
+      "Out for delivery",
+      "Delivered"
+     ],
+     "at": 0.1,
+     "doneAt": [
+      0.3,
+      1.2,
+      2.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "step": 8,
+   "text": "Sold out in a colour? She joins the waitlist, and gets a message when it's back.",
+   "headline": "Sold out? *Waitlist*",
+   "hl": [
+    "sold",
+    "waitlist",
+    "back"
+   ],
+   "stickers": [
+    [
+     "Never lose the sale",
+     "bell",
+     1
+    ]
+   ],
+   "items": [
+    {
+     "t": "in",
+     "text": "Tan is sold out. Want a message when it's back?",
+     "at": 0.6
+    },
+    {
+     "t": "out",
+     "text": "Yes please",
+     "at": 2.2
+    },
+    {
+     "t": "in",
+     "text": "🔔 Tan tote is back in stock!",
+     "at": -1.0
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "step": 9,
+   "text": "Next week, she's first to hear about the new drop.",
+   "headline": "*New drops* first",
+   "hl": [
+    "first",
+    "drop"
+   ],
+   "stickers": [
+    [
+     "Repeat buyers",
+     "heart",
+     0
+    ]
+   ],
+   "items": [
+    {
+     "t": "media",
+     "kind": "shoe",
+     "caption": "New drop 🔥 Friday 6 PM\nYou're on the early list",
+     "at": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "step": 10,
+   "text": "Want to talk to you? One tap brings you in.",
+   "headline": "Want a person? *One tap.*",
+   "hl": [
+    "one"
+   ],
+   "stickers": [
+    [
+     "You take over",
+     "users",
+     1
+    ]
+   ],
+   "items": [
+    {
+     "t": "handoff",
+     "name": "Shiro (owner)",
+     "at": 0.6
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "cta": true,
+   "text": "Comment SHOP, and I'll set this up for your store.",
+   "hl": [
+    "shop"
+   ],
+   "items": []
+  }
+ ]
+}

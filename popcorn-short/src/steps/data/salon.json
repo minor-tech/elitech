@@ -1,0 +1,400 @@
+{
+ "id": "salon",
+ "business": "Glow Studio",
+ "avatar": "scissors",
+ "cta": "SALON",
+ "ctaTitle": "Want this for *your salon?*",
+ "kinds": [
+  [
+   "Hair",
+   "scissors"
+  ],
+  [
+   "Nails",
+   "polish"
+  ],
+  [
+   "Barber",
+   "comb"
+  ]
+ ],
+ "lines": [
+  {
+   "id": "hook",
+   "text": "How salons fill their chairs on WhatsApp with an AI agent. Hair, nails, braids, barbers.",
+   "headline": "How Salons Fill Their *Chairs* on *WhatsApp*",
+   "hl": [
+    "chairs",
+    "whatsapp",
+    "agent"
+   ],
+   "items": []
+  },
+  {
+   "id": "s1",
+   "step": 1,
+   "text": "It's eleven PM. A client wants braids for Saturday. She sends one word. Hi.",
+   "headline": "Client says *“Hi”*",
+   "hl": [
+    "eleven",
+    "braids",
+    "hi"
+   ],
+   "stickers": [
+    [
+     "Even at midnight",
+     "moon",
+     0
+    ]
+   ],
+   "items": [
+    {
+     "t": "out",
+     "text": "Hi",
+     "at": -1.0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "step": 2,
+   "text": "In seconds, she gets a welcome and three buttons. Book, see prices, or talk to the salon.",
+   "headline": "Welcome + *3 buttons*",
+   "hl": [
+    "seconds",
+    "three",
+    "book"
+   ],
+   "stickers": [
+    [
+     "Replies in seconds",
+     "bolt",
+     1
+    ]
+   ],
+   "items": [
+    {
+     "t": "typing",
+     "at": 0,
+     "until": 0.7
+    },
+    {
+     "t": "in",
+     "text": "Welcome to **Glow Studio** ✨\nHow can we help you today?",
+     "at": 0.7
+    },
+    {
+     "t": "buttons",
+     "labels": [
+      "Book an appointment",
+      "Prices",
+      "Talk to the salon"
+     ],
+     "at": 1.2,
+     "pick": 0,
+     "pickAt": -0.5
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "step": 3,
+   "text": "She taps book. Every style, with the time it takes and the price.",
+   "headline": "Every *style* listed",
+   "hl": [
+    "book",
+    "style",
+    "price"
+   ],
+   "stickers": [
+    [
+     "Prices upfront",
+     "tag",
+     1
+    ]
+   ],
+   "items": [
+    {
+     "t": "sheet",
+     "title": "Choose a style",
+     "at": 0.5,
+     "rows": [
+      [
+       "Knotless braids",
+       "4 hrs",
+       "KSh 4,500"
+      ],
+      [
+       "Silk press",
+       "2 hrs",
+       "KSh 2,500"
+      ],
+      [
+       "Gel nails",
+       "1 hr",
+       "KSh 1,500"
+      ],
+      [
+       "Haircut + beard",
+       "45 min",
+       "KSh 800"
+      ],
+      [
+       "Colour",
+       "3 hrs",
+       "KSh 5,000"
+      ]
+     ],
+     "pick": 0,
+     "pickAt": -0.6
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "step": 4,
+   "text": "She picks knotless braids, then her favourite stylist.",
+   "headline": "Pick the *stylist*",
+   "hl": [
+    "knotless",
+    "stylist"
+   ],
+   "stickers": [
+    [
+     "Photos of their work",
+     "photo",
+     0
+    ]
+   ],
+   "items": [
+    {
+     "t": "sheet",
+     "title": "Choose a stylist",
+     "at": 0.2,
+     "rows": [
+      [
+       "Wanjiku",
+       "Braids · 4.9 ★",
+       ""
+      ],
+      [
+       "Akinyi",
+       "Colour · 4.8 ★",
+       ""
+      ],
+      [
+       "Otieno",
+       "Barber · 4.9 ★",
+       ""
+      ]
+     ],
+     "avatars": true,
+     "pick": 0,
+     "pickAt": -0.7
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "step": 5,
+   "text": "Saturday. Only the free slots show. Ten AM.",
+   "headline": "Only *free* slots",
+   "hl": [
+    "saturday",
+    "free",
+    "ten"
+   ],
+   "stickers": [
+    [
+     "No double booking",
+     "calendar",
+     1
+    ]
+   ],
+   "items": [
+    {
+     "t": "slots",
+     "at": 0.2,
+     "days": [
+      "Thu 12",
+      "Fri 13",
+      "Sat 14",
+      "Sun 15"
+     ],
+     "day": 2,
+     "times": [
+      "8:00 AM",
+      "10:00 AM",
+      "1:00 PM",
+      "3:30 PM"
+     ],
+     "taken": [
+      0,
+      3
+     ],
+     "pick": 1,
+     "pickAt": -0.8
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "step": 6,
+   "text": "The AI asks one thing. Hair length? Shoulder length. Noted for the stylist.",
+   "headline": "One smart *question*",
+   "hl": [
+    "one",
+    "length",
+    "noted"
+   ],
+   "stickers": [
+    [
+     "Stylist comes prepared",
+     "check",
+     0
+    ]
+   ],
+   "items": [
+    {
+     "t": "out",
+     "text": "Knotless braids · Wanjiku\nSat 14 · 10:00 AM",
+     "at": 0
+    },
+    {
+     "t": "in",
+     "text": "One quick question: how long is your hair now?",
+     "at": 0.6
+    },
+    {
+     "t": "out",
+     "text": "Shoulder length",
+     "at": 2.2
+    },
+    {
+     "t": "in",
+     "text": "Noted for Wanjiku ✔",
+     "at": -0.9
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "step": 7,
+   "text": "A small deposit on M-Pesa holds the chair.",
+   "headline": "*M-Pesa* deposit holds it",
+   "hl": [
+    "deposit",
+    "m-pesa",
+    "chair"
+   ],
+   "stickers": [
+    [
+     "Fewer no-shows",
+     "shield",
+     1
+    ]
+   ],
+   "items": [
+    {
+     "t": "mpesa",
+     "amount": "KSh 500",
+     "at": 0.2,
+     "paidAt": -0.6
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "step": 8,
+   "text": "Friday, the reminder goes out by itself. One to confirm, two to move it.",
+   "headline": "Reminder *the day before*",
+   "hl": [
+    "reminder",
+    "itself",
+    "confirm"
+   ],
+   "stickers": [
+    [
+     "No calls needed",
+     "bell",
+     0
+    ]
+   ],
+   "items": [
+    {
+     "t": "in",
+     "text": "⏰ Reminder: braids with Wanjiku tomorrow, 10:00 AM.\nReply 1 to confirm, 2 to reschedule.",
+     "at": 0.4
+    },
+    {
+     "t": "out",
+     "text": "1",
+     "at": -1.0
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "step": 9,
+   "text": "After the visit, it asks for a review. Six weeks later: time for a touch up?",
+   "headline": "Review + *rebook*",
+   "hl": [
+    "review",
+    "six",
+    "touch"
+   ],
+   "stickers": [
+    [
+     "Clients come back",
+     "heart",
+     1
+    ]
+   ],
+   "items": [
+    {
+     "t": "review",
+     "at": 0.3
+    },
+    {
+     "t": "in",
+     "text": "Hi Amina! It's been 6 weeks 💇‍♀️ Time for a touch-up?",
+     "at": -2.0
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "step": 10,
+   "text": "Want a real person? One tap brings in your team.",
+   "headline": "Want a person? *One tap.*",
+   "hl": [
+    "person",
+    "one",
+    "team"
+   ],
+   "stickers": [
+    [
+     "Your team takes over",
+     "users",
+     0
+    ]
+   ],
+   "items": [
+    {
+     "t": "handoff",
+     "name": "Wanjiku",
+     "at": 0.8
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "cta": true,
+   "text": "Comment SALON, and I'll set this up for your salon.",
+   "hl": [
+    "salon"
+   ],
+   "items": []
+  }
+ ]
+}
