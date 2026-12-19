@@ -11,6 +11,7 @@ import {MATATU_FRAMES, MatatuShort} from './matatu/MatatuShort';
 import {MATATU3D_FRAMES, Matatu3D} from './matatu3d/Matatu3D';
 import {HEART_FRAMES, HeartShort} from './heart/HeartShort';
 import {SODA_FRAMES, SodaShort} from './soda/SodaShort';
+import {STEPDEMO_FRAMES, StepDemo} from './stepdemo/StepDemo';
 import {FPS, HEIGHT, TOTAL_FRAMES, WIDTH} from './theme';
 
 export const RemotionRoot: React.FC = () => (
@@ -34,6 +35,8 @@ export const RemotionRoot: React.FC = () => (
     <Still id="LemonThumb" component={LemonThumb} width={WIDTH} height={HEIGHT} />
     <Still id="QuietThumb" component={QuietThumb} width={WIDTH} height={HEIGHT} />
     {/* Video #4: "Your Teeth When You Sip Soda All Day" */}
+    {/* 3 s style test: clean phone + numbered-steps explainer look */}
+    <Composition id="StepDemo" component={StepDemo} durationInFrames={STEPDEMO_FRAMES} fps={FPS} width={WIDTH} height={HEIGHT} />
     <Composition id="SodaShort" component={SodaShort} durationInFrames={SODA_FRAMES} fps={FPS} width={WIDTH} height={HEIGHT} />
   </>
 );
