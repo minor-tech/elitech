@@ -21,7 +21,7 @@ type Item = {t: string; at: number; [k: string]: any};
 type Line = {id: string; text: string; step?: number; cta?: boolean; headline?: string; hl: string[]; stickers?: [string, string, number][]; items: Item[]; panel?: Item};
 export type VideoData = {id: string; business: string; avatar: string; cta: string; ctaTitle: string; kinds: [string, string][]; lines: Line[]};
 type Words = {w: string; s: number; e: number}[];
-export type VoiceData = Record<string, {dur: number; words: Words}>;
+export type VoiceData = Record<string, {dur: number; words: Words; cap?: Words}>;
 
 // ---------------------------------------------------------------- timeline
 const LEAD = 0.25; // seconds of picture before the first word
@@ -426,6 +426,9 @@ const Phone: React.FC<{f: number; data: VideoData; chat: Item[]; sheets: Item[];
   const W = 600;
   const H = 1190;
   const typing = chat.some((c) => c.t === 'typing' && f >= c._at && f < c._until);
+  // the customer types an outgoing message into the box (~0.6 s) before it is sent
+  const nextOut = chat.find((c) => (c.t === 'out' || c.t === 'outimg') && c._hideAt === undefined && f >= c._at - 18 && f < c._at);
+  const draft = nextOut ? String(nextOut.text).split('\n')[0].slice(0, Math.max(1, Math.round(((f - (nextOut._at - 18)) / 14) * String(nextOut.text).length))) : '';
   return (
     <div style={{position: 'absolute', left: (WIDTH - W) / 2, top: 430 + (1 - enter) * 120 + bob + leave * 900, width: W, height: H, transform: `scale(${0.94 + 0.06 * enter})`, opacity: Math.min(1, enter * 1.5) * (1 - leave)}}>
       <div style={{position: 'absolute', inset: 0, borderRadius: 90, background: '#17191A', boxShadow: '0 50px 90px rgba(25,40,10,0.28), 0 0 0 3px #2C2F31 inset'}} />
@@ -446,12 +449,12 @@ const Phone: React.FC<{f: number; data: VideoData; chat: Item[]; sheets: Item[];
           </div>
         </div>
         <div style={{flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', padding: '0 22px 12px', overflow: 'hidden', position: 'relative'}}>
-          {chat.filter((c) => f >= c._at).map((c, i) => (
+          {chat.filter((c) => f >= c._at && (c._hideAt === undefined || f < c._hideAt)).map((c, i) => (
             <ChatItem key={i} f={f} it={c} business={data.business} />
           ))}
         </div>
         <div style={{display: 'flex', alignItems: 'center', gap: 12, padding: '10px 18px 30px'}}>
-          <div style={{flex: 1, background: '#fff', borderRadius: 30, padding: '14px 22px', fontFamily: FONT, fontWeight: 500, fontSize: 22, color: '#8696A0'}}>Message</div>
+          <div style={{flex: 1, background: '#fff', borderRadius: 30, padding: '14px 22px', fontFamily: FONT, fontWeight: 500, fontSize: 22, color: draft ? '#111B21' : '#8696A0', whiteSpace: 'nowrap', overflow: 'hidden'}}>{draft || 'Message'}</div>
           <div style={{width: 58, height: 58, borderRadius: 29, background: WA}} />
         </div>
         {sheets.filter((s) => f >= s._at && f < s._until).map((s, i) => (
@@ -508,7 +511,7 @@ type Cap = {text: string; from: number; to: number; hl: boolean[]};
 const buildCaps = (tl: TL[], voice: VoiceData): Cap[] => {
   const caps: Cap[] = [];
   tl.forEach((l) => {
-    const words = voice[l.line.id]?.words ?? [];
+    const words = voice[l.line.id]?.cap ?? voice[l.line.id]?.words ?? [];
     const hl = new Set(l.line.hl.map(nrm));
     let cur: {w: string; s: number}[] = [];
     const flush = (endS: number) => {
@@ -625,6 +628,17 @@ const plan = (data: VideoData, voice: VoiceData) => {
     }
     (l.line.stickers ?? []).forEach((_, i) => sfx.push({file: 'tick', at: l.from + 14 + i * 8, vol: 0.22}));
   });
+  // hook: the phone already shows the start of the conversation (like the reference), cleared at STEP 1
+  const hookL = tl[0];
+  const firstStep = tl.find((l) => l.line.step);
+  if (firstStep) {
+    const preview = chat.filter((c) => c._at < (tl[3]?.from ?? hookL.next) && ['out', 'in', 'buttons', 'media', 'outimg'].includes(c.t)).slice(0, 3);
+    preview.forEach((c, k) => {
+      const at = hookL.from + 10 + k * 8;
+      chat.push({...c, _at: at, _pickAt: undefined, _hideAt: firstStep.from - 2});
+    });
+    chat.sort((a, b) => a._at - b._at);
+  }
   const ctaLine = tl.find((l) => l.line.cta)!;
   sfx.push({file: 'swish', at: ctaLine.from - 4, vol: 0.35});
   return {tl, total, chat, sheets, panels, sfx, caps: buildCaps(tl, voice), ctaAt: ctaLine.from - 4};
