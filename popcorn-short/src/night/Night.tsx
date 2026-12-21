@@ -39,7 +39,8 @@ export const timeline = (v: NVoice) => {
 };
 /** frame (relative to the line's shot) when a word starting with `p` is spoken */
 const wordAt = (v: NVoice, k: string, p: string, def: number) => {
-  const w = v[k]?.words.find((x) => x.w.toLowerCase().replace(/[^a-z0-9]/g, '').startsWith(p));
+  const digit: Record<string, string> = {four: '4', five: '5'}; // the transcriber writes numbers as digits
+  const w = v[k]?.words.find((x) => { const t = x.w.toLowerCase().replace(/[^a-z0-9]/g, ''); return t.startsWith(p) || (digit[p] && t.startsWith(digit[p])); });
   return Math.round((w ? w.s : def) * FPS);
 };
 
@@ -94,7 +95,8 @@ const S1: React.FC<S> = ({f, len, d, v}) => {
   if (m < 0)
     return (
       <Shake f={f} at={6} amp={9}>
-        <Clip d={d} shot="ring" f={f} len={d.frames.ring} zoom={[1.02, 1.12]} />
+        {/* snap in on the message the moment "a client" is said */}
+        <AbsoluteFill style={{transform: `scale(${1 + 0.62 * sp(f - wordAt(v, 'l1', 'client', 2.1) + 3, 16)})`, transformOrigin: '54% 41%'}}><Clip d={d} shot="ring" f={f} len={d.frames.ring} zoom={[1.02, 1.1]} /></AbsoluteFill>
       </Shake>
     );
   const val = Number(d.price.replace(/\D/g, ''));
@@ -230,6 +232,8 @@ const S8: React.FC<S> = ({f, len, d, v}) => {
 const S10: React.FC<S> = ({f, len, d}) => (
   <AbsoluteFill>
     <Clip d={d} shot="morning" f={f} len={len} zoom={[1, 1.06]} filter="saturate(1.12) contrast(1.04)" />
+    <AbsoluteFill style={{background: 'linear-gradient(#FFB56B 0%, #FFE0AE 38%, #fff 62%)', mixBlendMode: 'multiply'}} />
+    <AbsoluteFill style={{background: 'radial-gradient(60% 30% at 82% 4%, rgba(255,240,190,.95), transparent)'}} />
     <AbsoluteFill style={{background: `rgba(255,236,190,${ram(f, 0, 9, 0.95, 0)})`}} />
     <div style={{position: 'absolute', left: 70, top: 220, background: '#fff', borderRadius: 52, padding: '34px 48px', fontFamily: F, letterSpacing: '-.04em', color: '#0b0d12', transform: `translateY(${(1 - sp(f - 14, 11)) * -420}px) rotate(-3deg)`, boxShadow: '0 40px 90px rgba(30,20,0,.35)'}}>
       <div style={{fontWeight: 600, fontSize: 44, color: '#6b7280'}}>{d.booked}</div><div style={{fontWeight: 800, fontSize: 128, lineHeight: 0.95, color: '#07925A'}}>BOOKED ✓</div>
