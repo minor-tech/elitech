@@ -27,7 +27,7 @@ sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage 
 sc.view_settings.view_transform = 'Filmic'
 sc.view_settings.look = 'High Contrast'
 E = sc.eevee
-E.taa_render_samples = 16
+E.taa_render_samples = 10
 E.use_ssr = SET == 'street'
 E.use_gtao = True
 E.gtao_distance = 0.6
