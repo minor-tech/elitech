@@ -4,3 +4,4 @@ out/*.mp4
 __pycache__/
 public/assets/audio/**/takes/
 public/assets/heart3d/
+public/assets/night/*/*/

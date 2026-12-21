@@ -1,0 +1,16 @@
+{
+ "salon": {"cta": "SALON", "lines": [
+  {"id": "l1", "tone": "alert", "text": "Last night, at eleven forty seven, a client tried to give you four thousand five hundred shillings!"},
+  {"id": "l2", "tone": "grave", "text": "You were asleep."},
+  {"id": "l3", "tone": "grave", "text": "So she messaged the salon next door. And they answered."},
+  {"id": "l4", "tone": "alert", "text": "You never even knew you lost her!"},
+  {"id": "l5", "tone": "turn", "text": "Now watch the same night again."},
+  {"id": "l6", "tone": "convince", "text": "Same client. Same time. But this time, your WhatsApp answers in seconds."},
+  {"id": "l7", "tone": "convince", "text": "It shows her the styles, the price, and the free slot on Saturday."},
+  {"id": "l8", "tone": "convince", "text": "Then it asks for the deposit. Five hundred shillings, on M-Pesa. Paid."},
+  {"id": "l9", "tone": "grave", "text": "And you? You're still asleep."},
+  {"id": "l10", "tone": "convince", "text": "In the morning, your chair is already booked."},
+  {"id": "l11", "tone": "alert", "text": "So how many clients did you miss last night?"},
+  {"id": "l12", "tone": "turn", "text": "Comment SALON, and I'll set it up for you."}
+ ]}
+}
