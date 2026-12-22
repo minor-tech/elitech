@@ -50,6 +50,13 @@
    "tts": "Lala. Lakini WhatsApp yako, isilale."
   },
   {
+   "id": "d7b",
+   "who": "man",
+   "ex": 0.7,
+   "text": "Itajibu wateja, na kuitisha deposit ya M-Pesa.",
+   "tts": "Itajibu wateja, na kuitisha dipoziti ya Empesa."
+  },
+  {
    "id": "d8",
    "who": "man",
    "ex": 0.8,
