@@ -41,7 +41,7 @@ export const SkitMwizi: React.FC = () => {
       <AbsoluteFill style={{opacity: 0.1, mixBlendMode: 'overlay', backgroundImage: `url(${staticFile('assets/night/grain.png')})`, backgroundPosition: `${random(`a${f}`) * 400}px ${random(`b${f}`) * 400}px`}} />
       <Subs f={f} />
       {f >= cta && (
-        <div style={{position: 'absolute', left: 0, right: 0, top: 250, display: 'flex', justifyContent: 'center', transform: `scale(${interpolate(s, [0, 1], [0.3, 1])}) rotate(-3deg)`, opacity: Math.min(1, s * 2)}}>
+        <div style={{position: 'absolute', left: 0, right: 0, top: 185, display: 'flex', justifyContent: 'center', transform: `scale(${interpolate(s, [0, 1], [0.3, 1])}) rotate(-3deg)`, opacity: Math.min(1, s * 2)}}>
           <div style={{background: '#fff', borderRadius: 30, padding: '20px 44px', fontFamily: 'Poppins', fontWeight: 700, fontSize: 66, color: '#111', boxShadow: '0 16px 40px rgba(0,0,0,.35)'}}>Comment <span style={{color: '#C8102E'}}>SALON</span> 👇🏾</div>
         </div>
       )}
