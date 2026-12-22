@@ -224,3 +224,11 @@ The narrator's own rhythmic effort sound â€” "huss, huss, huss, huss, huss" (~5â
 3. during the climax action (effort peaks),
 4. as the outro after the mirrored last line.
 Never over a spoken line; keep it at voice level; trim to fit the gap with a short fade.
+
+### 12. Acting the narration (measured Dec 2026)
+- **Opening = news alert.** Dylan Page (9-13M views) opens 5-8 semitones above the body of the video, wide swing, no pauses, first word at 0.0 s. Open on bad news with a number, never a title.
+- **Bad news lands = low, slow, quiet.** Drop to the base pitch right after the alert; the contrast is what is felt.
+- **Convincing = Hormozi.** LOW, narrow swing (5-7 st), quick (~4 words/s), many short deliberate pauses.
+- **Lift again at the end** for the question + CTA.
+- Our old narrator measured 117 / 120 / 118 Hz (start / middle / end): flat. `scripts/night_voices.py` casts each line with a tone and keeps the take closest to its target.
+- Check the CTA keyword by transcription ("Comment SALON" was heard as "Ceylon"; "Comment the word salon" is clear).
