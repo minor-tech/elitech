@@ -40,7 +40,7 @@ export const timeline = (v: NVoice) => {
 /** frame (relative to the line's shot) when a word starting with `p` is spoken */
 const wordAt = (v: NVoice, k: string, p: string, def: number) => {
   const digit: Record<string, string> = {four: '4', five: '5'}; // the transcriber writes numbers as digits
-  const w = v[k]?.words.find((x) => { const t = x.w.toLowerCase().replace(/[^a-z0-9]/g, ''); return t.startsWith(p) || (digit[p] && t.startsWith(digit[p])); });
+  const w = v[k]?.words.find((x) => { const t = x.w.toLowerCase().replace(/[^a-z0-9]/g, ''); return t.startsWith(p) || (digit[p] && (t === digit[p] || t === digit[p] + '00')); });
   return Math.round((w ? w.s : def) * FPS);
 };
 
@@ -152,7 +152,7 @@ const S5: React.FC<S> = ({f, len, d}) => {
 };
 const S6: React.FC<S> = ({f, len, d, v}) => {
   const cut = Math.max(28, wordAt(v, 'l6', 'whatsapp', 2.2) - 3);
-  if (f < cut) return <Clip d={d} shot="answer" f={f} len={Math.max(cut, 1)} zoom={[1, 1.1]} />;
+  if (f < cut) return <Clip d={d} shot="answer" f={f} len={Math.round(cut * 1.35)} zoom={[1, 1.04]} />;
   const g = f - cut;
   return (
     <Stage f={g} len={len - cut} win>
