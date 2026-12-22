@@ -1,0 +1,76 @@
+{
+ "lines": [
+  {
+   "id": "d1",
+   "who": "man",
+   "ex": 1.1,
+   "text": "Huyu mama ni mwizi!",
+   "tts": "Huyu mama ni mwizi! Mwizi!"
+  },
+  {
+   "id": "d2",
+   "who": "mama",
+   "ex": 1.1,
+   "text": "Mwizi?! Nimeiba nini?",
+   "tts": "Mwizi? Nimeiba nini?"
+  },
+  {
+   "id": "d3",
+   "who": "man",
+   "ex": 0.7,
+   "text": "Pesa yako mwenyewe.",
+   "tts": "Pesa yako mwenyewe."
+  },
+  {
+   "id": "d4",
+   "who": "mama",
+   "ex": 1.1,
+   "text": "Eeh?!",
+   "tts": "Eeh? Pesa yangu?"
+  },
+  {
+   "id": "d5",
+   "who": "man",
+   "ex": 0.9,
+   "text": "Mteja alikutumia ujumbe usiku. Wewe ukalala!",
+   "tts": "Mteja alikutumia ujumbe usiku. Wewe, ukalala!"
+  },
+  {
+   "id": "d6",
+   "who": "mama",
+   "ex": 1.0,
+   "text": "Kwa hivyo nisilale?!",
+   "tts": "Kwa hivyo, nisilale?"
+  },
+  {
+   "id": "d7",
+   "who": "man",
+   "ex": 0.6,
+   "text": "Lala. Lakini WhatsApp yako isilale.",
+   "tts": "Lala. Lakini WhatsApp yako, isilale."
+  },
+  {
+   "id": "d8",
+   "who": "man",
+   "ex": 0.8,
+   "text": "Andika SALON hapo chini, nikuwekee.",
+   "tts": "Andika saloni hapo chini, nikuwekee."
+  }
+ ],
+ "extras": [
+  {
+   "id": "x1",
+   "who": "man",
+   "ex": 1.2,
+   "text": "",
+   "tts": "Ha ha ha ha! Eeh!"
+  },
+  {
+   "id": "x2",
+   "who": "mama",
+   "ex": 1.2,
+   "text": "",
+   "tts": "Ha ha ha ha ha! Uui!"
+  }
+ ]
+}

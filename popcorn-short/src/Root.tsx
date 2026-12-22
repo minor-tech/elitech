@@ -14,6 +14,7 @@ import {SODA_FRAMES, SodaShort} from './soda/SodaShort';
 import {STEPDEMO_FRAMES, StepDemo} from './stepdemo/StepDemo';
 import {STEP_VIDEOS} from './steps/videos';
 import {NIGHT_VIDEOS} from './night/videos';
+import {SKIT_FRAMES, SkitMwizi} from './skit/SkitMwizi';
 import {FPS, HEIGHT, TOTAL_FRAMES, WIDTH} from './theme';
 
 export const RemotionRoot: React.FC = () => (
@@ -43,6 +44,8 @@ export const RemotionRoot: React.FC = () => (
     {Object.entries(STEP_VIDEOS).map(([id, v]) => (
       <Composition key={id} id={id} component={v.C} durationInFrames={v.frames} fps={FPS} width={WIDTH} height={HEIGHT} />
     ))}
+    {/* Uncut 'phone footage' comedy skit: giant heads, Swahili */}
+    <Composition id="SkitMwizi" component={SkitMwizi} durationInFrames={SKIT_FRAMES} fps={FPS} width={WIDTH} height={HEIGHT} />
     {/* 'Same night, twice': cinematic business ads */}
     {Object.entries(NIGHT_VIDEOS).map(([id, v]) => (
       <Composition key={id} id={id} component={v.C} durationInFrames={v.frames} fps={FPS} width={WIDTH} height={HEIGHT} />
